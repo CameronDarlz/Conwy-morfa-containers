@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Plan — Tre Morfa Container Storage</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a1628;
+  --ink-2: #122040;
+  --steel: #1a56a8;
+  --steel-light: #2268c8;
+  --gold: #2268c8;
+  --gold-light: #5a9ee8;
+  --cream: #ffffff;
+  --white: #ffffff;
+  --text: #0a1628;
+  --muted: #4a5f7a;
+  --border: #c8d8f0;
+  --radius: 4px;
+  --radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  background: #ffffff;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: #0a1628;
+  display: flex; align-items: center;
+  padding: 0 2.5rem;
+  border-bottom: 2px solid #2268c8;
+  overflow-x: auto;
+}
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 800;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: #5a9ee8;
+  padding: 1rem 2rem 1rem 0;
+  margin-right: 2rem;
+  border-right: 1px solid rgba(90,158,232,0.3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+nav a {
+  color: rgba(180,210,255,0.75);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.1rem 1rem;
+  transition: color .2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+nav a:hover { color: #90c0ff; }
+nav a.active { color: #90c8ff; border-bottom: 2px solid #5a9ee8; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  background: #0a1628;
+  padding: 2rem 2.5rem;
+  border-bottom: 2px solid #1a56a8;
+}
+.page-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.page-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5a9ee8;
+  border: 1px solid rgba(90,158,232,0.4);
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 0.75rem;
+}
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+.page-header p {
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+  font-weight: 300;
+}
+
+/* ── MAIN LAYOUT ── */
+.main-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+/* ── SITE PLAN CONTAINER ── */
+.plan-container {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.plan-scroll-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 24px rgba(10,22,40,0.10);
+}
+.scroll-hint {
+  display: none;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  padding: 0.4rem;
+  letter-spacing: 0.06em;
+  background: #f5f8ff;
+  border-bottom: 1px solid var(--border);
+}
+.plan-scroll-wrap svg {
+  display: block;
+  min-width: 900px;
+}
+.plan-title-bar {
+  background: #0a1628;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.plan-title-bar span { color: rgba(180,210,255,0.6); font-weight: 400; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;
+}
+.sidebar-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(10,22,40,0.08);
+  margin-bottom: 1rem;
+}
+.sidebar-head {
+  background: #0a1628;
+  padding: 0.9rem 1.2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #5a9ee8;
+}
+.sidebar-body {
+  padding: 1rem 1.2rem;
+}
+.rev-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  font-size: 13px;
+  border-bottom: 1px solid #eef2f8;
+}
+.rev-row:last-child { border-bottom: none; }
+.rev-row .label { color: var(--muted); font-size: 12px; }
+.rev-row .value { font-weight: 600; color: var(--ink); font-size: 13px; }
+.rev-row .value.green { color: #0f6b3a; }
+.rev-row .value.amber { color: #b85a00; }
+.rev-divider {
+  height: 1px;
+  background: #c8d8f0;
+  margin: 0.5rem 0;
+}
+.rev-total {
+  background: #edf4ff;
+  border-radius: var(--radius);
+  padding: 0.5rem 0.8rem;
+  margin: 0.5rem 0;
+}
+.rev-total .label { font-size: 11px; color: var(--muted); }
+.rev-total .value { font-size: 16px; font-weight: 700; color: #0a1628; }
+.click-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  padding: 0.5rem;
+  background: #f8faff;
+  border-top: 1px solid var(--border);
+  font-style: italic;
+}
+
+/* ── SELECTED UNIT PANEL ── */
+#selected-panel {
+  display: none;
+}
+.unit-badge {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+.unit-badge.ft10 { background: #5a9ee8; }
+.unit-badge.ft20 { background: #1a56a8; }
+.unit-badge.ft40 { background: #0f2e68; }
+.unit-detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #eef2f8;
+}
+.unit-detail-row:last-child { border-bottom: none; }
+.unit-detail-row .k { color: var(--muted); font-size: 12px; }
+.unit-detail-row .v { font-weight: 600; color: var(--ink); }
+.unit-uses {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ── LEGEND ── */
+.legend-section {
+  max-width: 1400px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem 1.5rem;
+}
+.legend-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+.legend-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.legend-swatch {
+  width: 28px;
+  height: 18px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-swatch.swatch-40ft { background: #0f2e68; }
+.legend-swatch.swatch-20ft { background: #1a56a8; }
+.legend-swatch.swatch-10ft { background: #5a9ee8; }
+.legend-swatch.swatch-tlc { background: #e8780a; }
+.legend-swatch.swatch-office { background: #ffffff; border: 2px solid #1a56a8; }
+.legend-swatch.swatch-parking { background: #b8d4f0; border: 1px solid #5a9ee8; }
+.legend-swatch.swatch-road { background: #c8d0e0; border: 1px solid #b0b8cc; }
+.legend-swatch.swatch-fence {
+  background: transparent;
+  border: 2px dashed #0a1628;
+}
+.legend-swatch.swatch-cctv {
+  background: transparent;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.cctv-dot {
+  width: 12px; height: 12px;
+  background: #c02020;
+  border-radius: 50%;
+}
+
+/* ── STATS CARDS ── */
+.stats-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 2px 12px rgba(10,22,40,0.06);
+}
+.stat-card .stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.stat-card .stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.stat-card .stat-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.stat-card.highlight { border-color: #1a56a8; background: #edf4ff; }
+.stat-card.highlight .stat-value { color: #0f2e68; }
+
+/* ── FOOTER ── */
+footer {
+  background: #0a1628;
+  padding: 2rem 2.5rem;
+  border-top: 2px solid #1a56a8;
+  margin-top: 2rem;
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #5a9ee8;
+}
+.footer-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  max-width: 600px;
+  line-height: 1.6;
+}
+footer a {
+  color: #5a9ee8;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+footer a:hover { color: #90c8ff; }
+
+/* ── MOBILE RESPONSIVE ── */
+@media (max-width: 900px) {
+  .main-wrapper {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .sidebar {
+    width: 100%;
+    position: static;
+  }
+  .scroll-hint { display: block; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 0 1rem; }
+  .nav-logo { margin-right: 1rem; padding-right: 1rem; }
+  .page-header { padding: 1.5rem 1rem; }
+  .legend-section, .stats-section { padding: 0 1rem 1.5rem; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── SVG CONTAINER INTERACTIONS ── */
+.container-unit {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.container-unit:hover rect,
+.container-unit:hover polygon {
+  filter: brightness(1.15);
+}
+.container-unit.selected > rect,
+.container-unit.selected > polygon {
+  stroke: #f0c040 !important;
+  stroke-width: 3 !important;
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">Tre Morfa</div>
+  <a href="index.html">← Investment Doc</a>
+  <a href="#" class="active">Site Plan</a>
+  <a href="#zone-a">Zone A — 40ft</a>
+  <a href="#zone-b">Zone B — 20ft</a>
+  <a href="#zone-c">Zone C — 10ft</a>
+  <a href="#revenue">Revenue Summary</a>
+</nav>
+
+<!-- ── PAGE HEADER ── -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-eyebrow">Interactive Site Plan</div>
+    <h1>Tre Morfa Container Storage</h1>
+    <p>Plot 6, Parc Menter &middot; 0.77 acres &middot; 33,541 sq ft &middot; Conwy LL32 8FB &middot; 125-Year Leasehold</p>
+  </div>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div class="main-wrapper">
+
+  <!-- SITE PLAN -->
+  <div class="plan-container">
+    <div class="plan-scroll-wrap">
+      <div class="plan-title-bar">
+        <span>PLOT 6, PARC MENTER — INTERACTIVE LAYOUT</span>
+        <span>Scale: approx 1px = 0.22ft &nbsp;|&nbsp; North ↑</span>
+      </div>
+      <div class="scroll-hint">← Scroll to explore site plan →</div>
+
+      <!-- ================================================================
+           SVG SITE PLAN
+           ViewBox: 0 0 1100 750
+           Plot boundary: x=50 y=50 w=1000 h=650
+           ================================================================ -->
+      <svg id="site-plan" viewBox="0 0 1100 750" xmlns="http://www.w3.org/2000/svg"
+           style="width:100%; max-width:1100px; height:auto; background:#e8f2e8; display:block;">
+
+        <!-- ── BACKGROUND FILL (grass/unbuilt) ── -->
+        <rect x="0" y="0" width="1100" height="750" fill="#e8f2e8"/>
+
+        <!-- ── ESTATE ROAD (north side — top of SVG) ── -->
+        <rect x="0" y="0" width="1100" height="50" fill="#b8c0d4"/>
+        <text x="550" y="30" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="13" font-weight="700" fill="#4a5060" letter-spacing="2">
+          ESTATE ROAD — PARC MENTER
+        </text>
+
+        <!-- ── HARDSTANDING INTERNAL GROUND ── -->
+        <!-- Main hardstanding fill inside plot -->
+        <rect x="50" y="50" width="1000" height="650" fill="#d8dce8"/>
+
+        <!-- ── SECURITY FENCE BOUNDARY ── -->
+        <rect x="50" y="50" width="1000" height="650" fill="none"
+              stroke="#0a1628" stroke-width="3" stroke-dasharray="8,4"/>
+
+        <!-- ══════════════════════════════════════════════════════
+             ZONE A — 40ft LARGE CONTAINERS (TOP ROW, NORTH)
+             y=78 to y=120, height=42px
+             10 units × 94px wide, 4px gaps
+             x positions: 58, 156, 254, 352, 450, 548, 646, 744, 842, 940
+        ══════════════════════════════════════════════════════ -->
+
+        <!-- Zone A label -->
+        <text x="550" y="72" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="11" font-weight="800" fill="#8eb8f0" letter-spacing="2" id="zone-a">
+          ZONE A — 40ft LARGE UNITS (NORTH PERIMETER — LORRY ACCESS)
+        </text>
+
+        <!-- Unit A-1 --><g class="container-unit" id="unit-A1" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="1" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="58" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="105" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-2 --><g class="container-unit" id="unit-A2" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="2" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="156" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="203" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-3 --><g class="container-unit" id="unit-A3" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="3" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="254" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="301" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-4 --><g class="container-unit" id="unit-A4" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="4" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="352" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="399" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-5 --><g class="container-unit" id="unit-A5" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="5" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="450" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="497" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-6 --><g class="container-unit" id="unit-A6" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="6" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="548" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="595" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-7 --><g class="container-unit" id="unit-A7" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="7" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="646" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="693" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-8 --><g class="container-unit" id="unit-A8" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="8" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="744" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="791" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-9 --><g class="container-unit" id="unit-A9" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="9" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="842" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="889" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-10 --><g class="container-unit" id="unit-A10" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="10" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="940" y="78" width="94" height="42" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="987" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+
+        <!-- Road between Zone A and Zone B rows (y=120–148) -->
+        <rect x="50" y="120" width="1000" height="28" fill="#c8d0e0"/>
+        <!-- Direction arrows on road -->
+        <text x="200" y="138" font-family="Barlow, sans-serif" font-size="16" fill="#8898aa">→</text>
+        <text x="400" y="138" font-family="Barlow, sans-serif" font-size="16" fill="#8898aa">→</text>
+        <text x="600" y="138" font-family="Barlow, sans-serif" font-size="16" fill="#8898aa">→</text>
+        <text x="800" y="138" font-family="Barlow, sans-serif" font-size="16" fill="#8898aa">→</text>
+
+        <!-- ══════════════════════════════════════════════════════
+             ZONE B — 20ft MEDIUM CONTAINERS
+             5 rows of 9 = 45 units
+             Each unit: 104px wide × 40px tall
+             Gaps between rows = 26px (road/access)
+             Row y positions: 148, 214, 280, 346, 412
+             x positions for 9 units (104px + 4px gap):
+             58, 166, 274, 382, 490, 598, 706, 814, 922
+        ══════════════════════════════════════════════════════ -->
+
+        <!-- Zone B label -->
+        <text x="550" y="163" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="11" font-weight="800" fill="#6090d0" letter-spacing="2" id="zone-b">
+          ZONE B — 20ft MEDIUM UNITS
+        </text>
+
+        <!-- Row B1 (y=148–188) -->
+        <g class="container-unit" id="unit-B1" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="1" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="58" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="110" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B2" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="2" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="166" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="218" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B3" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="3" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="274" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="326" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B4" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="4" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="382" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="434" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B5" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="5" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="490" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="542" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B6" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="6" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="598" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="650" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B7" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="7" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="706" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="758" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B8" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="8" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="814" y="168" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="866" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B9" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="9" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="922" y="168" width="120" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="982" y="192" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+
+        <!-- Road between B rows 1 and 2 (y=208–230) -->
+        <rect x="50" y="208" width="1000" height="22" fill="#c8d0e0"/>
+        <text x="500" y="223" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#8898aa">← ← ← ← ← ← ← ← ← ←</text>
+
+        <!-- Row B2 (y=230–270) -->
+        <g class="container-unit" id="unit-B10" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="10" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="58" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="110" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B11" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="11" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="166" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="218" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B12" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="12" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="274" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="326" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B13" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="13" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="382" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="434" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B14" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="14" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="490" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="542" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B15" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="15" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="598" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="650" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B16" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="16" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="706" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="758" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B17" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="17" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="814" y="230" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="866" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B18" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="18" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="922" y="230" width="120" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="982" y="254" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+
+        <!-- Road between B rows 2 and 3 (y=270–292) -->
+        <rect x="50" y="270" width="1000" height="22" fill="#c8d0e0"/>
+        <text x="500" y="285" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#8898aa">→ → → → → → → → → →</text>
+
+        <!-- Row B3 (y=292–332) -->
+        <g class="container-unit" id="unit-B19" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="19" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="58" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="110" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B20" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="20" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="166" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="218" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B21" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="21" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="274" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="326" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B22" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="22" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="382" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="434" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B23" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="23" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="490" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="542" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B24" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="24" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="598" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="650" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B25" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="25" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="706" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="758" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B26" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="26" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="814" y="292" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="866" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B27" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="27" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="922" y="292" width="120" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="982" y="316" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+
+        <!-- PRIMARY EAST-WEST ACCESS ROAD (y=332–370) -->
+        <rect x="50" y="332" width="1000" height="38" fill="#b8c0d4"/>
+        <!-- Centre line -->
+        <line x1="50" y1="351" x2="1050" y2="351" stroke="#fff" stroke-width="1.5" stroke-dasharray="20,10"/>
+        <!-- Direction arrows top lane (→) -->
+        <text x="200" y="346" font-family="Barlow, sans-serif" font-size="14" fill="#606878">→</text>
+        <text x="450" y="346" font-family="Barlow, sans-serif" font-size="14" fill="#606878">→</text>
+        <text x="700" y="346" font-family="Barlow, sans-serif" font-size="14" fill="#606878">→</text>
+        <text x="950" y="346" font-family="Barlow, sans-serif" font-size="14" fill="#606878">→</text>
+        <!-- Direction arrows bottom lane (←) -->
+        <text x="200" y="368" font-family="Barlow, sans-serif" font-size="14" fill="#606878">←</text>
+        <text x="450" y="368" font-family="Barlow, sans-serif" font-size="14" fill="#606878">←</text>
+        <text x="700" y="368" font-family="Barlow, sans-serif" font-size="14" fill="#606878">←</text>
+        <text x="950" y="368" font-family="Barlow, sans-serif" font-size="14" fill="#606878">←</text>
+        <!-- Road label -->
+        <text x="550" y="355" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="9" font-weight="700" fill="rgba(255,255,255,0.6)" letter-spacing="1.5">PRIMARY ACCESS ROAD</text>
+
+        <!-- Row B4 (y=370–410) -->
+        <g class="container-unit" id="unit-B28" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="28" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="58" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="110" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B29" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="29" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="166" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="218" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B30" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="30" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="274" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="326" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B31" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="31" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="382" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="434" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B32" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="32" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="490" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="542" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B33" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="33" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="598" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="650" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B34" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="34" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="706" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="758" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B35" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="35" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="814" y="370" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="866" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B36" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="36" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="922" y="370" width="120" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="982" y="394" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+
+        <!-- Road between B rows 4 and 5 (y=410–430) -->
+        <rect x="50" y="410" width="1000" height="20" fill="#c8d0e0"/>
+        <text x="500" y="424" text-anchor="middle" font-family="Barlow, sans-serif" font-size="11" fill="#8898aa">← ← ← ← ← ← ← ←</text>
+
+        <!-- Row B5 (y=430–470) -->
+        <g class="container-unit" id="unit-B37" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="37" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="58" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="110" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B38" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="38" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="166" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="218" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B39" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="39" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="274" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="326" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B40" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="40" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="382" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="434" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B41" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="41" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="490" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="542" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B42" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="42" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="598" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="650" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B43" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="43" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="706" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="758" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B44" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="44" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="814" y="430" width="104" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="866" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+        <g class="container-unit" id="unit-B45" data-type="20ft" data-monthly="155" data-annual="1860" data-zone="B" data-num="45" data-uses="Holiday let overflow, business stock, bikes, garden furniture, tools" data-dims="20ft × 8ft (6.1m × 2.4m)">
+          <rect x="922" y="430" width="120" height="40" fill="#1a56a8" stroke="#0a2a6a" stroke-width="1.5" rx="2"/>
+          <text x="982" y="454" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(200,225,255,0.9)">20ft</text>
+        </g>
+
+        <!-- SECONDARY EAST-WEST ACCESS ROAD (y=470–505) -->
+        <rect x="50" y="470" width="1000" height="35" fill="#c8d0e0"/>
+        <text x="550" y="491" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="9" font-weight="700" fill="rgba(80,100,130,0.7)" letter-spacing="1.5">SECONDARY ACCESS ROAD</text>
+
+        <!-- ══════════════════════════════════════════════════════
+             BOTTOM ZONE: Zone A (south row), Zone C, Buildings, Parking
+             y=505 onwards
+        ══════════════════════════════════════════════════════ -->
+
+        <!-- Zone A — 40ft south row (y=525–571, height=46px) -->
+        <!-- 10 units in south row, 94px wide, 4px gaps -->
+        <!-- Zone A label (south) -->
+        <text x="270" y="518" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="10" font-weight="800" fill="#8eb8f0" letter-spacing="1">ZONE A — 40ft LARGE UNITS (SOUTH PERIMETER)</text>
+
+        <!-- Unit A-11 --><g class="container-unit" id="unit-A11" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="11" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="58" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="105" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-12 --><g class="container-unit" id="unit-A12" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="12" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="156" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="203" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-13 --><g class="container-unit" id="unit-A13" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="13" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="254" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="301" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-14 --><g class="container-unit" id="unit-A14" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="14" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="352" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="399" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-15 --><g class="container-unit" id="unit-A15" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="15" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="450" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="497" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-16 --><g class="container-unit" id="unit-A16" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="16" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="548" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="595" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-17 --><g class="container-unit" id="unit-A17" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="17" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="646" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="693" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-18 --><g class="container-unit" id="unit-A18" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="18" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="744" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="791" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-19 --><g class="container-unit" id="unit-A19" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="19" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="842" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="889" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+        <!-- Unit A-20 --><g class="container-unit" id="unit-A20" data-type="40ft" data-monthly="240" data-annual="2880" data-zone="A" data-num="20" data-uses="Business archive, removal storage, caravans, full house contents, large machinery" data-dims="40ft × 8ft (12.2m × 2.4m)">
+          <rect x="940" y="525" width="94" height="46" fill="#0f2e68" stroke="#0a1e4a" stroke-width="1.5" rx="2"/>
+          <text x="987" y="552" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="700" fill="rgba(180,210,255,0.9)" letter-spacing="0.5">40ft</text>
+        </g>
+
+        <!-- ══════════════════════════════════════════════════════
+             BOTTOM ROW: TLC HQ + Zone C + Site Office + Parking
+             y=575–670
+        ══════════════════════════════════════════════════════ -->
+
+        <!-- TLC HQ — Building A (left, y=575–675, 200×100px, amber) -->
+        <rect x="58" y="578" width="200" height="100" fill="#e8780a" stroke="#c05500" stroke-width="2" rx="3"/>
+        <text x="158" y="617" text-anchor="middle" font-family="Playfair Display, serif"
+              font-size="16" font-weight="700" fill="#fff">TLC HQ</text>
+        <text x="158" y="635" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="9" font-weight="700" fill="rgba(255,255,255,0.85)" letter-spacing="1.5">BUILDING A</text>
+        <text x="158" y="650" text-anchor="middle" font-family="Barlow, sans-serif"
+              font-size="8" fill="rgba(255,255,255,0.7)">TENDER LOVING CARE LTD</text>
+        <text x="158" y="664" text-anchor="middle" font-family="Barlow, sans-serif"
+              font-size="8" fill="rgba(255,255,255,0.7)">4-MODULE OFFICE BUILDING</text>
+
+        <!-- TLC Staff Parking (8 bays, to the right of TLC HQ, y=578-648) -->
+        <!-- Label -->
+        <text x="345" y="572" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="9" font-weight="700" fill="#5a90b0" letter-spacing="1">TLC STAFF PARKING (8 BAYS)</text>
+        <!-- 8 bays: x=270–502, each 28px wide, 2px gap, y=578-648 -->
+        <rect x="270" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="301" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="332" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="363" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="394" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="425" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="456" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="487" y="578" width="28" height="70" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <!-- P markers in each bay -->
+        <text x="284" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+        <text x="315" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+        <text x="346" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+        <text x="377" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+        <text x="408" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+        <text x="439" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+        <text x="470" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+        <text x="501" y="618" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="700" fill="#2a6898">P</text>
+
+        <!-- ── ZONE C — 10ft small units (2 rows × 5 = 10 units) ── -->
+        <!-- Zone C label -->
+        <text x="595" y="572" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="10" font-weight="800" fill="#5a9ee8" letter-spacing="1" id="zone-c">ZONE C — 10ft UNITS</text>
+
+        <!-- Row C1 (y=578–618, 5 units, each 50×38px) x=530–780 -->
+        <g class="container-unit" id="unit-C1" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="1" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="530" y="578" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="555" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C2" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="2" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="584" y="578" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="609" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C3" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="3" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="638" y="578" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="663" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C4" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="4" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="692" y="578" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="717" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C5" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="5" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="746" y="578" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="771" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+
+        <!-- Row C2 (y=620–658) x=530–780 -->
+        <g class="container-unit" id="unit-C6" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="6" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="530" y="620" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="555" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C7" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="7" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="584" y="620" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="609" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C8" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="8" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="638" y="620" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="663" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C9" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="9" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="692" y="620" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="717" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+        <g class="container-unit" id="unit-C10" data-type="10ft" data-monthly="115" data-annual="1380" data-zone="C" data-num="10" data-uses="Students, personal items, boxes, small furniture, seasonal decorations" data-dims="10ft × 8ft (3.05m × 2.4m)">
+          <rect x="746" y="620" width="50" height="38" fill="#5a9ee8" stroke="#2268c8" stroke-width="1.5" rx="2"/>
+          <text x="771" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#fff">10ft</text>
+        </g>
+
+        <!-- ── Building B — Site Office (right of entrance) ── -->
+        <rect x="808" y="578" width="110" height="55" fill="#ffffff" stroke="#1a56a8" stroke-width="2" rx="3"/>
+        <text x="863" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="11" font-weight="800" fill="#0a1628" letter-spacing="0.5">SITE OFFICE</text>
+        <text x="863" y="615" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="8" fill="#1a56a8" letter-spacing="0.5">BUILDING B</text>
+        <text x="863" y="626" text-anchor="middle" font-family="Barlow, sans-serif"
+              font-size="7.5" fill="#4a5f7a">CCTV / ACCESS</text>
+
+        <!-- Customer Parking (10 bays in 2 rows of 5, bottom right) -->
+        <text x="950" y="572" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="9" font-weight="700" fill="#5a90b0" letter-spacing="0.5">CUSTOMER PARKING (10 BAYS)</text>
+        <!-- Row 1: y=578–618, x=924–1044 -->
+        <rect x="924" y="578" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="951" y="578" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="978" y="578" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="1005" y="578" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="1032" y="578" width="16" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <!-- Row 2: y=620–658 -->
+        <rect x="924" y="620" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="951" y="620" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="978" y="620" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="1005" y="620" width="24" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <rect x="1032" y="620" width="16" height="38" fill="#b8d4f0" stroke="#5a9ee8" stroke-width="1" rx="1"/>
+        <!-- P markers -->
+        <text x="936" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="963" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="990" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="1017" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="1040" y="601" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="936" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="963" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="990" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="1017" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+        <text x="1040" y="643" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="700" fill="#2a6898">P</text>
+
+        <!-- ── ENTRANCE GATE (bottom, centre) ── -->
+        <!-- Entrance road -->
+        <rect x="462" y="662" width="76" height="38" fill="#c8d0e0"/>
+        <!-- Entry direction arrow -->
+        <text x="500" y="690" text-anchor="middle" font-family="Barlow, sans-serif" font-size="18" fill="#606878">↑</text>
+        <!-- Gate posts (gold/yellow rectangles) -->
+        <rect x="454" y="655" width="14" height="40" fill="#f0c040" stroke="#c08800" stroke-width="1.5" rx="2"/>
+        <rect x="532" y="655" width="14" height="40" fill="#f0c040" stroke="#c08800" stroke-width="1.5" rx="2"/>
+        <!-- Gate beam -->
+        <line x1="468" y1="668" x2="532" y2="668" stroke="#f0c040" stroke-width="4"/>
+        <!-- Gate label -->
+        <text x="500" y="722" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="11" font-weight="800" fill="#0a1628" letter-spacing="1">ENTRANCE GATE &amp; INTERCOM</text>
+        <!-- Entrance road label -->
+        <text x="500" y="738" text-anchor="middle" font-family="Barlow, sans-serif"
+              font-size="9" fill="#4a5f7a">Main entrance from estate road</text>
+
+        <!-- ═══════════════════════════════════════════
+             CCTV CAMERAS (6 × red circles with labels)
+        ═══════════════════════════════════════════ -->
+        <!-- CAM 1 — NW corner -->
+        <circle cx="62" cy="62" r="8" fill="#c02020" stroke="#800000" stroke-width="1.5"/>
+        <text x="76" y="66" font-family="Barlow Condensed, sans-serif" font-size="8" font-weight="700" fill="#c02020">CAM1</text>
+
+        <!-- CAM 2 — NE corner -->
+        <circle cx="1038" cy="62" r="8" fill="#c02020" stroke="#800000" stroke-width="1.5"/>
+        <text x="1000" y="66" font-family="Barlow Condensed, sans-serif" font-size="8" font-weight="700" fill="#c02020">CAM2</text>
+
+        <!-- CAM 3 — SW corner -->
+        <circle cx="62" cy="688" r="8" fill="#c02020" stroke="#800000" stroke-width="1.5"/>
+        <text x="76" y="692" font-family="Barlow Condensed, sans-serif" font-size="8" font-weight="700" fill="#c02020">CAM3</text>
+
+        <!-- CAM 4 — SE corner -->
+        <circle cx="1038" cy="688" r="8" fill="#c02020" stroke="#800000" stroke-width="1.5"/>
+        <text x="998" y="692" font-family="Barlow Condensed, sans-serif" font-size="8" font-weight="700" fill="#c02020">CAM4</text>
+
+        <!-- CAM 5 — Mid north wall -->
+        <circle cx="550" cy="55" r="8" fill="#c02020" stroke="#800000" stroke-width="1.5"/>
+        <text x="564" y="59" font-family="Barlow Condensed, sans-serif" font-size="8" font-weight="700" fill="#c02020">CAM5</text>
+
+        <!-- CAM 6 — Mid south wall -->
+        <circle cx="550" cy="695" r="8" fill="#c02020" stroke="#800000" stroke-width="1.5"/>
+        <text x="564" y="699" font-family="Barlow Condensed, sans-serif" font-size="8" font-weight="700" fill="#c02020">CAM6</text>
+
+        <!-- ═══════════════════════════════════════════
+             NORTH ARROW (top-right corner)
+        ═══════════════════════════════════════════ -->
+        <circle cx="1065" cy="100" r="22" fill="rgba(255,255,255,0.92)" stroke="#1a56a8" stroke-width="1.5"/>
+        <!-- Arrow shaft -->
+        <line x1="1065" y1="118" x2="1065" y2="86" stroke="#0a1628" stroke-width="2.5"/>
+        <!-- Arrow head pointing UP (north) -->
+        <polygon points="1065,82 1060,92 1070,92" fill="#0a1628"/>
+        <!-- N label -->
+        <text x="1065" y="125" text-anchor="middle" font-family="Barlow Condensed, sans-serif"
+              font-size="11" font-weight="800" fill="#0a1628">N</text>
+
+        <!-- ═══════════════════════════════════════════
+             SCALE BAR (bottom left of SVG)
+        ═══════════════════════════════════════════ -->
+        <!-- Scale bar background -->
+        <rect x="58" y="735" width="220" height="8" fill="none"/>
+        <!-- Scale bar segments -->
+        <rect x="58" y="738" width="55" height="5" fill="#0a1628"/>
+        <rect x="113" y="738" width="55" height="5" fill="#ffffff" stroke="#0a1628" stroke-width="0.5"/>
+        <rect x="168" y="738" width="55" height="5" fill="#0a1628"/>
+        <rect x="223" y="738" width="55" height="5" fill="#ffffff" stroke="#0a1628" stroke-width="0.5"/>
+        <!-- Scale bar tick marks -->
+        <line x1="58" y1="734" x2="58" y2="746" stroke="#0a1628" stroke-width="1.5"/>
+        <line x1="168" y1="734" x2="168" y2="746" stroke="#0a1628" stroke-width="1.5"/>
+        <line x1="278" y1="734" x2="278" y2="746" stroke="#0a1628" stroke-width="1.5"/>
+        <!-- Scale labels -->
+        <text x="58" y="732" text-anchor="middle" font-family="Barlow, sans-serif" font-size="9" fill="#0a1628">0</text>
+        <text x="168" y="732" text-anchor="middle" font-family="Barlow, sans-serif" font-size="9" fill="#0a1628">50ft</text>
+        <text x="278" y="732" text-anchor="middle" font-family="Barlow, sans-serif" font-size="9" fill="#0a1628">100ft</text>
+        <text x="58" y="749" font-family="Barlow, sans-serif" font-size="8" fill="#6a7888">Approx. scale</text>
+
+        <!-- ═══════════════════════════════════════════
+             UNIT COUNT LABEL (bottom right of SVG)
+        ═══════════════════════════════════════════ -->
+        <text x="1042" y="726" text-anchor="end" font-family="Barlow Condensed, sans-serif"
+              font-size="9" font-weight="700" fill="#4a5f7a" letter-spacing="0.5">20 × 40ft | 45 × 20ft | 10 × 10ft = 75 REVENUE UNITS</text>
+        <text x="1042" y="738" text-anchor="end" font-family="Barlow, sans-serif"
+              font-size="8" fill="#8898aa">Plot 6, Parc Menter, Conwy LL32 8FB</text>
+
+      </svg>
+    </div><!-- /plan-scroll-wrap -->
+  </div><!-- /plan-container -->
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="revenue" role="complementary" aria-label="Revenue summary">
+
+    <!-- Revenue Summary Card -->
+    <div class="sidebar-card">
+      <div class="sidebar-head">Site Revenue Summary</div>
+      <div class="sidebar-body">
+        <div class="rev-row">
+          <span class="label">10ft units (10 × £115/mo)</span>
+          <span class="value">£1,150/mo</span>
+        </div>
+        <div class="rev-row">
+          <span class="label">20ft units (45 × £155/mo)</span>
+          <span class="value">£6,975/mo</span>
+        </div>
+        <div class="rev-row">
+          <span class="label">40ft units (20 × £240/mo)</span>
+          <span class="value">£4,800/mo</span>
+        </div>
+        <div class="rev-divider"></div>
+        <div class="rev-total">
+          <div class="label">100% Occupancy</div>
+          <div class="value">£12,925/mo</div>
+          <div class="label" style="margin-top:2px;">£155,100/yr</div>
+        </div>
+        <div class="rev-total" style="background:#e6f5ee;">
+          <div class="label">85% Occupancy</div>
+          <div class="value" style="color:#0f6b3a;">£10,986/mo</div>
+          <div class="label" style="margin-top:2px;color:#2a8050;">£131,835/yr</div>
+        </div>
+        <div class="rev-divider"></div>
+        <div class="rev-row">
+          <span class="label">Monthly loan cost</span>
+          <span class="value">£3,950</span>
+        </div>
+        <div class="rev-row">
+          <span class="label">Monthly running costs</span>
+          <span class="value">£3,417</span>
+        </div>
+        <div class="rev-row">
+          <span class="label" style="font-weight:600;color:#0a1628;">Total monthly costs</span>
+          <span class="value amber">£7,367</span>
+        </div>
+        <div class="rev-divider"></div>
+        <div class="rev-row">
+          <span class="label">Breakeven occupancy</span>
+          <span class="value">57% (43 units)</span>
+        </div>
+        <div class="rev-total" style="background:#e6f5ee; margin-top:0.5rem;">
+          <div class="label">Net profit @ 85%</div>
+          <div class="value green">£43,435/yr</div>
+        </div>
+      </div>
+      <div class="click-hint">Click any unit on the plan to inspect</div>
+    </div>
+
+    <!-- Selected Unit Panel (hidden by default) -->
+    <div class="sidebar-card" id="selected-panel">
+      <div class="sidebar-head" id="selected-head">Selected Unit</div>
+      <div class="sidebar-body" id="selected-body">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+  </aside>
+</div><!-- /main-wrapper -->
+
+<!-- ── LEGEND ── -->
+<div class="legend-section">
+  <div class="legend-title">Map Legend</div>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <div class="legend-swatch swatch-40ft"></div>
+      <span><strong>40ft Large Container</strong> — £240/mo &nbsp;(Zone A)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-20ft"></div>
+      <span><strong>20ft Medium Container</strong> — £155/mo &nbsp;(Zone B)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-10ft"></div>
+      <span><strong>10ft Small Container</strong> — £115/mo &nbsp;(Zone C)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-tlc"></div>
+      <span><strong>TLC HQ</strong> — Building A (Tender Loving Care Ltd)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-office"></div>
+      <span><strong>Site Office</strong> — Building B (CCTV &amp; Access Control)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-parking"></div>
+      <span><strong>Parking</strong> — 8 staff bays + 10 customer bays</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-road"></div>
+      <span><strong>Access Roads</strong> — Two-way circulation, 6–7m wide</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-fence"></div>
+      <span><strong>Security Fence</strong> — Perimeter boundary</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-cctv">
+        <div class="cctv-dot"></div>
+      </div>
+      <span><strong>CCTV Camera</strong> — 6 positions, 24/7 monitoring</span>
+    </div>
+    <div class="legend-item">
+      <div style="width:28px;height:18px;background:#f0c040;border-radius:3px;border:1px solid #c08800;"></div>
+      <span><strong>Security Gate</strong> — Intercom-controlled entrance</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── STATS CARDS ── -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Storage Units</div>
+      <div class="stat-value">75</div>
+      <div class="stat-sub">20 × 40ft &nbsp;|&nbsp; 45 × 20ft &nbsp;|&nbsp; 10 × 10ft</div>
+    </div>
+    <div class="stat-card highlight">
+      <div class="stat-label">Revenue at 100% Occupancy</div>
+      <div class="stat-value">£155,100</div>
+      <div class="stat-sub">Per year &nbsp;|&nbsp; £12,925/month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Breakeven Occupancy</div>
+      <div class="stat-value">57%</div>
+      <div class="stat-sub">Approx. 43 of 75 units let</div>
+    </div>
+    <div class="stat-card highlight">
+      <div class="stat-label">Net Profit at 85% Occupancy</div>
+      <div class="stat-value">£43,435</div>
+      <div class="stat-sub">Per year after all costs</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Tre Morfa Container Storage</div>
+      <div style="margin-top:0.5rem;">
+        <a href="index.html">← Return to Investment Document</a>
+      </div>
+    </div>
+    <div class="footer-text">
+      This interactive site plan is indicative only and subject to planning consent and final design. All revenue figures are projections based on current comparable market rates in North Wales and are not guaranteed. This document does not constitute financial advice. Plot 6, Parc Menter, Tre Morfa Enterprise Park, Conwy LL32 8FB — 125-year leasehold interest.
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     JAVASCRIPT — Container interaction, sidebar update, mobile
+═══════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var selectedEl = null;
+
+  var typeInfo = {
+    '10ft': {
+      label: '10ft Small Unit',
+      badgeClass: 'ft10',
+      dims: '10ft × 8ft (3.05m × 2.4m)',
+      area: '80 sq ft / 7.4m²',
+      monthly: '£115',
+      annual: '£1,380',
+      colour: '#5a9ee8'
+    },
+    '20ft': {
+      label: '20ft Medium Unit',
+      badgeClass: 'ft20',
+      dims: '20ft × 8ft (6.1m × 2.4m)',
+      area: '160 sq ft / 14.9m²',
+      monthly: '£155',
+      annual: '£1,860',
+      colour: '#1a56a8'
+    },
+    '40ft': {
+      label: '40ft Large Unit',
+      badgeClass: 'ft40',
+      dims: '40ft × 8ft (12.2m × 2.4m)',
+      area: '320 sq ft / 29.7m²',
+      monthly: '£240',
+      annual: '£2,880',
+      colour: '#0f2e68'
+    }
+  };
+
+  function getUnitId(el) {
+    return el.id || 'Unknown';
+  }
+
+  function showUnitDetails(el) {
+    var type     = el.dataset.type;
+    var zone     = el.dataset.zone;
+    var num      = el.dataset.num;
+    var uses     = el.dataset.uses;
+    var dims     = el.dataset.dims;
+    var monthly  = el.dataset.monthly;
+    var annual   = el.dataset.annual;
+    var info     = typeInfo[type] || {};
+
+    var panel = document.getElementById('selected-panel');
+    var head  = document.getElementById('selected-head');
+    var body  = document.getElementById('selected-body');
+
+    head.textContent = 'Zone ' + zone + ' — Unit ' + zone + num;
+
+    body.innerHTML =
+      '<div style="margin-bottom:0.6rem;">' +
+        '<span class="unit-badge ' + info.badgeClass + '">' + info.label + '</span>' +
+      '</div>' +
+      '<div class="unit-detail-row"><span class="k">Dimensions</span><span class="v">' + (dims || info.dims) + '</span></div>' +
+      '<div class="unit-detail-row"><span class="k">Floor area</span><span class="v">' + info.area + '</span></div>' +
+      '<div class="unit-detail-row"><span class="k">Monthly income</span><span class="v" style="color:#0f6b3a;">£' + monthly + '</span></div>' +
+      '<div class="unit-detail-row"><span class="k">Annual income</span><span class="v" style="color:#0f6b3a;">£' + annual + '</span></div>' +
+      '<div class="unit-detail-row"><span class="k">Zone</span><span class="v">Zone ' + zone + '</span></div>' +
+      '<div class="unit-uses"><strong>Typical uses:</strong> ' + uses + '</div>';
+
+    panel.style.display = 'block';
+    panel.style.animation = 'none';
+    // trigger reflow for animation restart
+    panel.offsetHeight;
+    panel.style.animation = 'fadeSlideIn 0.25s ease';
+  }
+
+  function highlightUnit(el) {
+    // Remove previous highlight
+    if (selectedEl && selectedEl !== el) {
+      selectedEl.classList.remove('selected');
+    }
+    el.classList.add('selected');
+    selectedEl = el;
+  }
+
+  function clearSelection() {
+    if (selectedEl) {
+      selectedEl.classList.remove('selected');
+      selectedEl = null;
+    }
+    var panel = document.getElementById('selected-panel');
+    panel.style.display = 'none';
+  }
+
+  // Attach events to all container units
+  var units = document.querySelectorAll('.container-unit');
+  units.forEach(function (unit) {
+    // Mouse enter (hover highlight)
+    unit.addEventListener('mouseenter', function (e) {
+      e.stopPropagation();
+      highlightUnit(unit);
+      showUnitDetails(unit);
+    });
+
+    // Click (select + show details)
+    unit.addEventListener('click', function (e) {
+      e.stopPropagation();
+      highlightUnit(unit);
+      showUnitDetails(unit);
+    });
+
+    // Touch support
+    unit.addEventListener('touchstart', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      highlightUnit(unit);
+      showUnitDetails(unit);
+      // On mobile, scroll sidebar into view
+      var panel = document.getElementById('selected-panel');
+      if (panel) {
+        setTimeout(function () {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+    }, { passive: false });
+  });
+
+  // Click on empty SVG space = deselect
+  var svg = document.getElementById('site-plan');
+  if (svg) {
+    svg.addEventListener('click', function () {
+      clearSelection();
+    });
+  }
+
+  // Keyboard deselect (Escape)
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      clearSelection();
+    }
+  });
+
+})();
+</script>
+
+<!-- Fade-in animation keyframe (inline, avoids separate stylesheet) -->
+<style>
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</body>
+</html>

@@ -508,6 +508,78 @@ footer {
 }
 footer strong { color: rgba(160,210,255,0.7); }
 
+/* ── FUNDING CARDS ── */
+.funding-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+.funding-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.funding-card.cash::before { background: linear-gradient(90deg, #0f6b3a, #1a9a52); }
+.funding-card.loan::before { background: linear-gradient(90deg, #1a56a8, #5a9ee8); }
+.funding-card.total::before { background: linear-gradient(90deg, #0a2a6a, #1a56a8); }
+.funding-card-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.funding-card-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+  line-height: 1; margin-bottom: 0.75rem;
+}
+.funding-card-rows { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.funding-card-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+.funding-card-row:last-child { border-bottom: none; }
+.funding-card-row .fk { color: var(--muted); font-size: 12.5px; }
+.funding-card-row .fv { font-weight: 600; text-align: right; font-size: 12.5px; }
+
+/* ── LEASEHOLD CALLOUT ── */
+.leasehold-callout {
+  background: #f0f8ff;
+  border: 1px solid #5a9ee8;
+  border-left: 5px solid #1a56a8;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 14px;
+}
+.leasehold-callout-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #1a56a8;
+  margin-bottom: 0.5rem;
+}
+.leasehold-callout p { font-size: 13.5px; line-height: 1.7; color: var(--text); }
+
+/* ── MONTHLY OUTGOINGS CARD ── */
+.outgoings-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.outgoings-row:last-child { border-bottom: none; }
+.outgoings-row.total-row {
+  font-weight: 700; font-size: 15px;
+  padding-top: 0.75rem; margin-top: 4px;
+  border-top: 2px solid var(--border);
+  border-bottom: none;
+}
+.outgoings-amt { font-weight: 600; color: var(--ink); }
+
 @media (max-width: 700px) {
   .two-col, .three-col { grid-template-columns: 1fr; }
 }
@@ -671,9 +743,11 @@ footer strong { color: rgba(160,210,255,0.7); }
   <a href="#opportunity">Opportunity</a>
   <a href="#market">Market</a>
   <a href="#model">Business Model</a>
+  <a href="#funding">Funding</a>
   <a href="#financials">Financials</a>
   <a href="#investment">Investment</a>
   <a href="#action">Next Steps</a>
+  <a href="container_site_layout.html">Site Plan</a>
 </nav>
 
 <!-- HERO -->
@@ -687,7 +761,7 @@ footer strong { color: rgba(160,210,255,0.7); }
       <span class="hero-tag" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.4);">Confidential</span>
     </div>
     <h1>Container<br>Self-Storage<br><em>North Wales</em></h1>
-    <p class="hero-sub">A high-yield, low-maintenance commercial storage operation on a confirmed 33,541 sq ft freehold site in Conwy — the gateway to Snowdonia.</p>
+    <p class="hero-sub">A high-yield, low-maintenance commercial storage operation on a confirmed 33,541 sq ft site in Conwy — the gateway to Snowdonia. 125-year leasehold. Planning already granted.</p>
     <div class="hero-stats">
       <div class="hero-stat">
         <div class="hero-stat-label">Site size</div>
@@ -695,9 +769,9 @@ footer strong { color: rgba(160,210,255,0.7); }
         <div class="hero-stat-note">sq ft — Conwy, LL32</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-label">Land price</div>
-        <div class="hero-stat-value">£250k</div>
-        <div class="hero-stat-note">Confirmed listed price</div>
+        <div class="hero-stat-label">Land purchase</div>
+        <div class="hero-stat-value">£200k</div>
+        <div class="hero-stat-note">Cash — 125yr leasehold</div>
       </div>
       <div class="hero-stat">
         <div class="hero-stat-label">Total units</div>
@@ -706,17 +780,17 @@ footer strong { color: rgba(160,210,255,0.7); }
       </div>
       <div class="hero-stat">
         <div class="hero-stat-label">Breakeven at</div>
-        <div class="hero-stat-value">61%</div>
+        <div class="hero-stat-value">57%</div>
         <div class="hero-stat-note">Occupancy to cover all costs</div>
       </div>
       <div class="hero-stat">
         <div class="hero-stat-label">Profit at 85% occ</div>
-        <div class="hero-stat-value">£38k</div>
-        <div class="hero-stat-note">Per year after loan</div>
+        <div class="hero-stat-value">£43k</div>
+        <div class="hero-stat-note">Per year after loan &amp; costs</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-label">Return on deposit</div>
-        <div class="hero-stat-value">28%</div>
+        <div class="hero-stat-label">Return on £200k</div>
+        <div class="hero-stat-value">22%</div>
         <div class="hero-stat-note">At 85% occupancy</div>
       </div>
     </div>
@@ -732,22 +806,57 @@ footer strong { color: rgba(160,210,255,0.7); }
       <span class="section-label-line"></span>
     </div>
     <h2>A simple business with<br>exceptional returns</h2>
-    <p class="section-intro">This opportunity involves purchasing a 33,541 sq ft commercial land plot in Conwy and developing it into a shipping container self-storage facility. The self-storage model is one of the most resilient commercial property investments available — low staffing, high margins, recession-resistant demand, and a near-zero day-to-day management requirement once established.</p>
+    <p class="section-intro">This opportunity involves purchasing a 33,541 sq ft commercial land plot in Conwy on a 125-year leasehold and developing it into a shipping container self-storage facility. Planning permission for industrial development is already granted — no application risk, no delay, no planning cost. The self-storage model is one of the most resilient commercial property investments available — low staffing, high margins, recession-resistant demand, and a near-zero day-to-day management requirement once established.</p>
 
     <div class="location-badge">
       <span class="location-pin">📍</span>
       <strong>Plot 6, Parc Menter, Tre Morfa Enterprise Park, Parc Caer Seion, Conwy, LL32 8FB</strong>
-      <span style="color:var(--muted);">· Listed at £250,000 · BA Commercial Chartered Surveyors</span>
+      <span style="color:var(--muted);">· 125-Year Leasehold · £250,000 asking price (under offer: £200,000) · BA Commercial</span>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center;">
+      <a href="https://www.rightmove.co.uk/properties/88130889" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#1a56a8;color:#ffffff;text-decoration:none;padding:0.55rem 1.2rem;border-radius:var(--radius);font-size:13px;font-weight:600;letter-spacing:0.04em;border:1px solid #2268c8;">
+        View land listing on Rightmove &rarr;
+      </a>
+    </div>
+
+    <!-- Agent contact card -->
+    <div style="background:#f0f5ff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;display:inline-flex;flex-wrap:wrap;gap:1.5rem;align-items:center;">
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Selling Agent</div>
+        <div style="font-weight:700;font-size:14px;color:var(--ink);">Howard Cole — BA Commercial</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:13px;">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="color:#1a56a8;">✉</span> <a href="mailto:howard.cole@bacommercial.com" style="color:#1a56a8;text-decoration:none;">howard.cole@bacommercial.com</a></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="color:#1a56a8;">📞</span> <span>07387 647578 / 01244 351212</span></div>
+      </div>
     </div>
 
     <div class="two-col" style="margin-bottom:14px;">
       <div class="card">
         <div class="card-title">What we're building</div>
-        <p style="font-size:13.5px;line-height:1.7;color:var(--muted);">A fully secured, 24/7-accessible self-storage site using shipping containers — 10ft, 20ft and 40ft units — arranged across the plot with hardstanding, perimeter security, CCTV, automated gate access and a site office. The model follows the same format used by North Wales' dominant operator, Lock Stock Self Storage, which already operates a site in nearby Abergele — validating local demand.</p>
+        <p style="font-size:13.5px;line-height:1.7;color:var(--muted);">A fully secured, 24/7-accessible self-storage site using shipping containers — 10ft, 20ft and 40ft units — arranged across the plot with hardstanding, perimeter security, CCTV, automated gate access, a site operations office, and a purpose-built HQ for TLC (the investor's existing care business). Planning permission for industrial development is already granted. Mains services are already connected at the plot.</p>
       </div>
+      <div class="card">
+        <div class="card-title">Location highlights</div>
+        <ul style="font-size:13px;line-height:1.85;color:var(--muted);padding-left:1.2rem;">
+          <li>Direct A55 Junction 17 access — gateway to North Wales, Port of Holyhead and Chester</li>
+          <li>Quality business park neighbours: North Wales Fire &amp; Rescue, Pharma Group, CGG Smart Data Solutions, Synlab Group</li>
+          <li>Planning <strong style="color:var(--green);">ALREADY GRANTED</strong> for industrial development — no application risk</li>
+          <li>Mains services connected at the plot — reduced setup cost &amp; faster build</li>
+          <li>0.77 acres (33,541 sq ft) of usable land</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:14px;">
       <div class="card">
         <div class="card-title">Why Conwy specifically</div>
         <p style="font-size:13.5px;line-height:1.7;color:var(--muted);">Conwy sits at the gateway to Snowdonia National Park on the A55 North Wales Expressway. It serves a large permanent population, a booming holiday let market across the Conwy Valley and Llŷn Peninsula, Snowdonia outdoor sports tourism, and a concentration of tradespeople and small businesses needing overflow storage. Demand is year-round, not seasonal.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Why containers work</div>
+        <p style="font-size:13.5px;line-height:1.7;color:var(--muted);">Shipping containers are modular, durable, and low-cost per square foot of storage delivered. They require no planning for temporary structures on an industrial plot, last 20–25 years, hold residual value, and can be sold or moved if needed. The model requires minimal staffing and is fully automatable with smart gate and direct debit billing.</p>
       </div>
     </div>
 
@@ -873,15 +982,15 @@ footer strong { color: rgba(160,210,255,0.7); }
 
     <div class="three-col" style="margin-bottom:1.5rem;">
       <div class="card">
-        <div class="card-title" style="color:#1a56a8;">🏔 Snowdonia & tourism</div>
+        <div class="card-title" style="color:#1a56a8;">Snowdonia &amp; tourism</div>
         <p style="font-size:13px;line-height:1.65;color:var(--muted);">Conwy is the primary gateway to Snowdonia National Park. Outdoor sports, camping, watersports, and mountain biking equipment all need off-season storage. The holiday let boom in the Conwy Valley means seasonal furniture storage is a growing need.</p>
       </div>
       <div class="card">
-        <div class="card-title" style="color:#1a56a8;">🏠 Holiday let overflow</div>
+        <div class="card-title" style="color:#1a56a8;">Holiday let overflow</div>
         <p style="font-size:13px;line-height:1.65;color:var(--muted);">North Wales has seen a dramatic increase in Airbnb and holiday let properties. Owners routinely store personal items, seasonal furnishings and garden equipment when properties are let. This generates consistent, year-round demand from a growing landlord base.</p>
       </div>
       <div class="card">
-        <div class="card-title" style="color:#1a56a8;">🔧 Trades & SMEs</div>
+        <div class="card-title" style="color:#1a56a8;">Trades &amp; SMEs</div>
         <p style="font-size:13px;line-height:1.65;color:var(--muted);">Small businesses, tradespeople, and contractors use storage units as overflow warehousing for stock, tools, and equipment. The enterprise park setting makes Tre Morfa a natural fit for B2B customers who need vehicle access and flexible terms.</p>
       </div>
     </div>
@@ -928,7 +1037,7 @@ footer strong { color: rgba(160,210,255,0.7); }
       <div>
         <div class="card-title" style="margin-bottom:10px;">Why containers work</div>
         <div class="strength-list">
-          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>No planning for residential use</strong> — B8 storage use class on a commercial park is typically straightforward to obtain compared to other developments.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Planning already granted</strong> — industrial development permission is confirmed for this plot. No application, no delay, no planning cost.</div></div>
           <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Modular and scalable</strong> — add or remove units as demand dictates. Start with 60 units, expand to 75 once occupancy hits 80%.</div></div>
           <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Low depreciation</strong> — quality shipping containers last 20–25 years with minimal maintenance. They hold residual value and can be sold if needed.</div></div>
           <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Fully automated operation</strong> — smart gate access, online booking, direct debit billing. No staff required on-site. Admin handled by existing business infrastructure.</div></div>
@@ -950,6 +1059,139 @@ footer strong { color: rgba(160,210,255,0.7); }
         </div>
       </div>
     </div>
+
+    <!-- OFFICE BUILDINGS -->
+    <div class="card-title" style="margin-bottom:10px;">On-site buildings: TLC HQ + Site Office</div>
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div style="background:#fff8f0;border:1px solid #f0c070;border-left:4px solid #b85a00;border-radius:var(--radius-lg);padding:1.5rem 1.75rem;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b85a00;margin-bottom:0.5rem;">Building A — TLC Operations HQ</div>
+        <p style="font-size:13px;line-height:1.7;color:#3a2000;margin-bottom:0.75rem;">A purpose-built modular office complex for Tender Loving Care Ltd (TLC), a 200-employee domiciliary care company operating across North Wales. Management and admin team (~30–40 people) will be based here — the majority of staff are mobile in the field.</p>
+        <div style="font-size:12.5px;color:#6a4000;margin-bottom:0.6rem;font-weight:600;">Layout — 4 × 20ft containers configured as:</div>
+        <ul style="font-size:12.5px;line-height:1.8;color:#3a2000;padding-left:1.2rem;margin-bottom:0.75rem;">
+          <li>Container 1: Reception &amp; waiting area</li>
+          <li>Container 2: 2 private offices (partitioned)</li>
+          <li>Container 3: Meeting room (seats 8)</li>
+          <li>Container 4: Staff WC + kitchen/break room</li>
+          <li>Total floor area: ~640 sq ft</li>
+        </ul>
+        <div style="background:rgba(184,90,0,0.08);border-radius:4px;padding:8px 10px;font-size:12.5px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:#6a4000;">4 × container shells @ £1,800</span><strong>£7,200</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;"><span style="color:#6a4000;">4 × office fit-out @ £12,000</span><strong>£48,000</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid rgba(184,90,0,0.2);"><span style="font-weight:700;color:#b85a00;">Total Building A</span><strong style="color:#b85a00;">£55,200</strong></div>
+        </div>
+        <p style="font-size:12px;color:#6a4000;margin-top:8px;">Position: Near main entrance, dedicated TLC staff/visitor parking (8 bays minimum, separate from storage customer flow).</p>
+      </div>
+      <div style="background:#f0f5ff;border:1px solid #c8d8f0;border-left:4px solid #1a56a8;border-radius:var(--radius-lg);padding:1.5rem 1.75rem;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a56a8;margin-bottom:0.5rem;">Building B — Storage Site Office</div>
+        <p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:0.75rem;">A single 20ft container at the main gate for site operations. Provides a staffed base for daily operation, monitoring and customer access control.</p>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:0.6rem;font-weight:600;">Contents:</div>
+        <ul style="font-size:12.5px;line-height:1.8;color:var(--text);padding-left:1.2rem;margin-bottom:0.75rem;">
+          <li>Desk and admin workstation</li>
+          <li>CCTV monitors (12-camera system)</li>
+          <li>Access control panel for electric gate</li>
+          <li>Small WC</li>
+        </ul>
+        <div style="background:rgba(26,86,168,0.07);border-radius:4px;padding:8px 10px;font-size:12.5px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Container shell @ £1,800</span><strong>£1,800</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;"><span style="color:var(--muted);">Fit-out (desk, CCTV, WC)</span><strong>£8,000</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid rgba(26,86,168,0.2);"><span style="font-weight:700;color:#1a56a8;">Total Building B</span><strong style="color:#1a56a8;">£9,800</strong></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Position: Adjacent to main entrance gate — customer and staff first point of contact.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FUNDING STRUCTURE ── -->
+  <div class="section" id="funding">
+    <div class="section-label">
+      <span class="section-label-text">03b — Funding Structure</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>Land cash. Development loan.<br>No residential mortgage.</h2>
+    <p class="section-intro">This is not a residential mortgage. The business loan is secured against the business assets and operates independently of any personal property. The land (125-year leasehold) is purchased outright for cash.</p>
+
+    <div class="three-col" style="margin-bottom:1.5rem;">
+      <div class="funding-card cash">
+        <div class="funding-card-label">Card 1 — Land Purchase</div>
+        <div class="funding-card-amount" style="color:var(--green);">£200,000</div>
+        <div class="funding-card-rows">
+          <div class="funding-card-row"><span class="fk">Method</span><span class="fv">Cash purchase</span></div>
+          <div class="funding-card-row"><span class="fk">Tenure</span><span class="fv">125-year leasehold</span></div>
+          <div class="funding-card-row"><span class="fk">Finance required?</span><span class="fv" style="color:var(--green);">None</span></div>
+          <div class="funding-card-row"><span class="fk">Asking price</span><span class="fv">£250,000 (agreed: £200k)</span></div>
+        </div>
+        <div style="margin-top:10px;padding:8px 10px;background:var(--amber-bg);border-radius:4px;font-size:12px;color:#3a2000;border-left:3px solid #c8952a;">
+          <strong>⚠ VAT Note:</strong> VAT may be applicable on the land purchase price. Confirm with BA Commercial (howard.cole@bacommercial.com) before exchange of contracts.
+        </div>
+      </div>
+      <div class="funding-card loan">
+        <div class="funding-card-label">Card 2 — Development Loan</div>
+        <div class="funding-card-amount" style="color:#1a56a8;">£483,450</div>
+        <div class="funding-card-rows">
+          <div class="funding-card-row"><span class="fk">Rate &amp; term</span><span class="fv">7.5% over 20 years</span></div>
+          <div class="funding-card-row"><span class="fk">Repayment</span><span class="fv">£3,950/month (£47,400/yr)</span></div>
+          <div class="funding-card-row"><span class="fk">Covers</span><span class="fv">All containers, hardstanding, security, offices, legal</span></div>
+          <div class="funding-card-row"><span class="fk">Does NOT include</span><span class="fv" style="color:var(--red);">The land (cash purchase)</span></div>
+        </div>
+      </div>
+      <div class="funding-card total">
+        <div class="funding-card-label">Card 3 — Total Investment</div>
+        <div class="funding-card-amount" style="color:var(--ink);">£683,450</div>
+        <div class="funding-card-rows">
+          <div class="funding-card-row"><span class="fk">Cash committed</span><span class="fv">£200,000 (land)</span></div>
+          <div class="funding-card-row"><span class="fk">Total project value</span><span class="fv">£683,450 (land + dev)</span></div>
+          <div class="funding-card-row"><span class="fk">Ongoing monthly cost</span><span class="fv">£7,367/month (loan + running costs)</span></div>
+          <div class="funding-card-row"><span class="fk">First profit</span><span class="fv" style="color:var(--green);">From month one revenue exceeds monthly costs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="background:linear-gradient(135deg,#071530,#0a2a50);">
+      <div class="callout-title">This is commercial, not residential</div>
+      <p>This is not a residential mortgage. The business loan is secured against the business assets — containers, hardstanding, equipment — and operates entirely independently of any personal property owned by the investor. The land is a 125-year leasehold purchased outright for cash. There is no connection to the investor's personal home or mortgage.</p>
+    </div>
+  </div>
+
+  <!-- ── LEASEHOLD EXPLANATION ── -->
+  <div class="section" id="leasehold">
+    <div class="section-label">
+      <span class="section-label-text">03c — Tenure Explained</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>125-Year Leasehold:<br>what it means in plain terms</h2>
+    <p class="section-intro">A 125-year leasehold is not a limitation. For a commercial investment with a 20–30 year operating horizon, it is functionally identical to freehold ownership.</p>
+
+    <div class="leasehold-callout">
+      <div class="leasehold-callout-title">1. What it means</div>
+      <p>You are purchasing the right to use this land for 125 years — from approximately 2025 to approximately 2150. At the end of the lease, the land reverts to the freeholder (likely Conwy County Borough Council or the estate management company). Everything built on the land belongs to you for the duration of the lease.</p>
+    </div>
+
+    <div class="leasehold-callout">
+      <div class="leasehold-callout-title">2. Why it doesn't matter for this investment</div>
+      <p>The business generates its returns over 20–30 years of operation. The lease runs for 125 years — far beyond any realistic investment horizon. The containers themselves have a 20–25 year life before replacement. Even if you operated for 50 years and replaced the containers twice, you'd still have 75 years of lease remaining. The lease is not the risk in this investment.</p>
+    </div>
+
+    <div class="leasehold-callout">
+      <div class="leasehold-callout-title">3. 125 years is functionally equivalent to freehold for lending purposes</div>
+      <p>Commercial lenders treat leases with 80+ years remaining as equivalent to freehold for lending purposes. Your business loan at £483,450 is entirely unaffected by the leasehold tenure. A lender financing a business asset on a 125-year lease faces no meaningful additional risk compared to freehold — the loan will be repaid decades before the lease expires.</p>
+    </div>
+
+    <div class="leasehold-callout">
+      <div class="leasehold-callout-title">4. It's fully saleable</div>
+      <p>A lease with 100+ years remaining is a highly liquid asset. You can sell the business and the lease at any time, just as you would sell a freehold commercial property. Buyers and their lenders will have no issue with a 125-year lease. In practice, buyers look at the income, the occupancy, and the remaining term — all of which will be strong.</p>
+    </div>
+
+    <div class="leasehold-callout" style="background:#fff8e0;border-color:#c8952a;border-left-color:#b85a00;">
+      <div class="leasehold-callout-title" style="color:#b85a00;">5. Key questions to confirm with BA Commercial before exchange</div>
+      <ul style="font-size:13.5px;line-height:1.9;color:#3a2000;padding-left:1.2rem;margin-top:6px;">
+        <li>Who holds the freehold?</li>
+        <li>Can the lease be extended beyond 125 years if needed?</li>
+        <li>What are the full service charge costs?</li>
+        <li>Is there any landlord break clause?</li>
+        <li>Can the lease be assigned (sold) freely?</li>
+      </ul>
+      <div style="margin-top:10px;font-size:13px;color:#6a4000;">Contact: <a href="mailto:howard.cole@bacommercial.com" style="color:#b85a00;">howard.cole@bacommercial.com</a> / 07387 647578</div>
+    </div>
   </div>
 
   <!-- ── FINANCIALS ── -->
@@ -959,77 +1201,110 @@ footer strong { color: rgba(160,210,255,0.7); }
       <span class="section-label-line"></span>
     </div>
     <h2>The full numbers —<br>nothing hidden</h2>
-    <p class="section-intro">All figures are based on confirmed market rates from Lock Stock's published pricing, confirmed land price, and contractor estimates for site development in North Wales. Running costs use conservative estimates throughout.</p>
+    <p class="section-intro">All figures are based on confirmed market rates from Lock Stock's published pricing, agreed land price, and contractor estimates for site development in North Wales. Running costs use conservative estimates throughout. Land is purchased separately in cash and is not included in the development loan.</p>
 
     <!-- SETUP COSTS -->
-    <div class="card-title" style="margin-bottom:10px;">Total project cost</div>
-    <div class="table-wrap" style="margin-bottom:1.5rem;">
+    <div class="card-title" style="margin-bottom:10px;">Development loan — setup costs breakdown</div>
+    <div class="table-wrap" style="margin-bottom:8px;">
       <table>
         <thead><tr><th>Item</th><th>Detail</th><th>Cost</th></tr></thead>
         <tbody>
-          <tr><td style="font-weight:600;">Land — Plot 6, Tre Morfa</td><td class="label">33,541 sq ft — confirmed listed price</td><td>£250,000</td></tr>
           <tr><td style="font-weight:600;">10ft containers × 10</td><td class="label">New, insulated, galvanised @ £1,800 each</td><td>£18,000</td></tr>
           <tr><td style="font-weight:600;">20ft containers × 45</td><td class="label">New, insulated, galvanised @ £2,500 each</td><td>£112,500</td></tr>
           <tr><td style="font-weight:600;">40ft containers × 20</td><td class="label">New, insulated, galvanised @ £4,200 each</td><td>£84,000</td></tr>
-          <tr><td style="font-weight:600;">Hardstanding & drainage</td><td class="label">18,000 sq ft concrete base + drainage channels</td><td>£90,000</td></tr>
-          <tr><td style="font-weight:600;">Security fencing & gate</td><td class="label">Perimeter palisade fencing, electric gate, intercom</td><td>£40,000</td></tr>
-          <tr><td style="font-weight:600;">CCTV & floodlighting</td><td class="label">12-camera system, full-site LED flood coverage</td><td>£12,000</td></tr>
-          <tr><td style="font-weight:600;">Planning & legal fees</td><td class="label">Planning application, architect, land conveyancing</td><td>£20,000</td></tr>
-          <tr><td style="font-weight:600;">Power connection & office unit</td><td class="label">DNO connection, site office container, fit-out</td><td>£16,000</td></tr>
-          <tr><td style="font-weight:600;">Marketing & signage setup</td><td class="label">Website, Rightmove Commercial, signage, launch</td><td>£5,000</td></tr>
-          <tr><td style="font-weight:600;">Contingency (10%)</td><td class="label">Against cost overruns — standard for development</td><td>£39,500</td></tr>
+          <tr><td style="font-weight:600;">Hardstanding &amp; drainage</td><td class="label">18,000 sq ft concrete base + drainage channels</td><td>£90,000</td></tr>
+          <tr><td style="font-weight:600;">Security fencing, electric gate, intercom</td><td class="label">Perimeter palisade fencing, electric gate &amp; intercom system</td><td>£40,000</td></tr>
+          <tr><td style="font-weight:600;">CCTV &amp; floodlighting (12-camera)</td><td class="label">12-camera system, full-site LED flood coverage</td><td>£12,000</td></tr>
+          <tr><td style="font-weight:600;">Building A — TLC HQ</td><td class="label">4 × 20ft shells (4 × £1,800) + 4 × office fit-out (4 × £12,000)</td><td>£55,200</td></tr>
+          <tr><td style="font-weight:600;">Building B — Site Office</td><td class="label">1 × 20ft shell (£1,800) + fit-out (£8,000)</td><td>£9,800</td></tr>
+          <tr><td style="font-weight:600;">Services connection</td><td class="label">Mains already available at plot — reduced connection cost</td><td>£3,000</td></tr>
+          <tr><td style="font-weight:600;">Legal fees — leasehold purchase</td><td class="label">Land conveyancing for 125-year leasehold</td><td>£10,000</td></tr>
+          <tr><td style="font-weight:600;">Marketing &amp; signage setup</td><td class="label">Website, Rightmove Commercial, signage, launch</td><td>£5,000</td></tr>
+          <tr><td style="font-weight:600;">Subtotal</td><td class="label">Before contingency</td><td>£439,500</td></tr>
+          <tr><td style="font-weight:600;">Contingency (10%)</td><td class="label">Against cost overruns — standard for development</td><td>£43,950</td></tr>
         </tbody>
         <tfoot>
-          <tr><td colspan="2"><strong>Total project cost</strong></td><td><strong>£687,000</strong></td></tr>
+          <tr><td colspan="2"><strong>Total business loan required</strong></td><td><strong>£483,450</strong></td></tr>
         </tfoot>
       </table>
     </div>
+    <div style="background:#f0f8ff;border:1px solid #5a9ee8;border-radius:var(--radius);padding:0.7rem 1rem;margin-bottom:1.5rem;font-size:13px;color:#0a2a6a;">
+      <strong>Note:</strong> Land (£200,000) is purchased separately in cash as a 125-year leasehold — not included in the above loan amount. <span style="color:#b85a00;">⚠ VAT may be applicable on the land purchase price — confirm with BA Commercial before exchange.</span>
+    </div>
 
     <!-- ANNUAL RUNNING COSTS -->
-    <div class="card-title" style="margin-bottom:10px;">Annual running costs</div>
-    <div class="table-wrap" style="margin-bottom:1.5rem;">
+    <div class="card-title" style="margin-bottom:10px;">Annual running costs (separate from loan repayments)</div>
+    <div class="table-wrap" style="margin-bottom:8px;">
       <table>
         <thead><tr><th>Item</th><th>Notes</th><th>Annual cost</th></tr></thead>
         <tbody>
-          <tr><td style="font-weight:600;">Insurance — premises & liability</td><td class="label">Commercial landlord + public liability + contents</td><td>£8,000</td></tr>
+          <tr><td style="font-weight:600;">Insurance — premises &amp; liability</td><td class="label">Commercial landlord + public liability + contents</td><td>£8,000</td></tr>
           <tr><td style="font-weight:600;">Business rates</td><td class="label">Storage facility — estimated, subject to VOA assessment</td><td>£12,000</td></tr>
           <tr><td style="font-weight:600;">CCTV remote monitoring</td><td class="label">24/7 professional monitoring contract</td><td>£3,600</td></tr>
-          <tr><td style="font-weight:600;">Electricity — lighting & gate</td><td class="label">Site lighting, gate motor, office, EV point</td><td>£2,400</td></tr>
-          <tr><td style="font-weight:600;">Admin & billing (via existing infra)</td><td class="label">Absorbed into existing business — marginal cost only</td><td>£10,000</td></tr>
-          <tr><td style="font-weight:600;">Maintenance & repairs</td><td class="label">Container maintenance, gate servicing, hardstanding</td><td>£4,000</td></tr>
+          <tr><td style="font-weight:600;">Electricity — lighting, gate &amp; office</td><td class="label">Site lighting, gate motor, office supply</td><td>£2,400</td></tr>
+          <tr><td style="font-weight:600;">Admin &amp; billing (via existing TLC infrastructure)</td><td class="label">Absorbed into existing business — marginal cost only</td><td>£10,000</td></tr>
+          <tr><td style="font-weight:600;">Maintenance &amp; repairs</td><td class="label">Container maintenance, gate servicing, hardstanding</td><td>£4,000</td></tr>
           <tr><td style="font-weight:600;">Ongoing marketing</td><td class="label">Rightmove Commercial listing, Google Ads, social</td><td>£1,000</td></tr>
+          <tr><td style="font-weight:600;color:var(--amber);">Estate service charge</td><td class="label" style="color:var(--amber);">TBC — confirm amount with BA Commercial (<a href="mailto:howard.cole@bacommercial.com" style="color:var(--amber);">howard.cole@bacommercial.com</a>)</td><td style="color:var(--amber);">TBC</td></tr>
         </tbody>
         <tfoot>
-          <tr><td colspan="2"><strong>Total annual running costs</strong></td><td><strong>£41,000</strong></td></tr>
+          <tr><td colspan="2"><strong>Total known annual running costs</strong></td><td><strong>£41,000/yr + service charge (TBC)</strong></td></tr>
         </tfoot>
       </table>
+    </div>
+    <div style="background:#fff4e0;border:1px solid #c8952a;border-radius:var(--radius);padding:0.7rem 1rem;margin-bottom:1.5rem;font-size:13px;color:#3a2000;">
+      <strong>⚠ Running costs and loan repayments are separate.</strong> Running costs (£41,000/yr) cover operational expenses. Loan repayments (£47,400/yr) cover the capital borrowed. Combined total: £88,400/yr. Breakeven is when revenue equals this combined figure.
+    </div>
+
+    <!-- MONTHLY OUTGOINGS -->
+    <div class="card-title" style="margin-bottom:10px;">Monthly outgoings — full picture</div>
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="outgoings-row">
+        <span>Business loan repayment</span>
+        <span class="outgoings-amt">£3,950/month</span>
+      </div>
+      <div class="outgoings-row">
+        <span>Running &amp; maintenance costs (pro-rated: £41,000 ÷ 12)</span>
+        <span class="outgoings-amt">£3,417/month</span>
+      </div>
+      <div class="outgoings-row">
+        <span style="color:var(--amber);">Estate service charge</span>
+        <span class="outgoings-amt" style="color:var(--amber);">TBC</span>
+      </div>
+      <div class="outgoings-row total-row">
+        <span>Total known monthly outgoings (before service charge)</span>
+        <span class="outgoings-amt" style="color:var(--ink);">£7,367/month</span>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--green-bg);border-radius:4px;font-size:13px;color:#0d3320;">
+        <strong>Breakeven (57% occupancy):</strong> £7,367/month required = 43 of 75 units rented at average rate. Everything above 43 units is profit.
+      </div>
     </div>
 
     <!-- BREAKEVEN -->
     <div class="card" style="margin-bottom:1.5rem;">
       <div class="card-title">Breakeven occupancy</div>
-      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">You need running costs + loan repayments covered. At confirmed rates that requires <strong style="color:var(--green);">just 61% occupancy</strong> — fewer than 46 of 75 units rented. Everything above that is profit.</p>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">You need running costs + loan repayments covered. At confirmed rates that requires <strong style="color:var(--green);">just 57% occupancy</strong> — fewer than 43 of 75 units rented. Everything above that is profit.</p>
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         <div style="flex:1;min-width:200px;">
           <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Running costs</div>
           <div class="breakeven-bar">
-            <div class="breakeven-fill" style="width:34%;background:#1a56a8;">£41k</div>
+            <div class="breakeven-fill" style="width:27%;background:#1a56a8;">£41k</div>
           </div>
           <div style="font-size:11px;color:var(--muted);margin-top:4px;">£41,000 / year · 27% of max revenue</div>
         </div>
         <div style="flex:1;min-width:200px;">
           <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Loan repayments</div>
           <div class="breakeven-bar">
-            <div class="breakeven-fill" style="width:34%;background:#0a3a8a;">£53k</div>
+            <div class="breakeven-fill" style="width:31%;background:#0a3a8a;">£47.4k</div>
           </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">£52,800 / year · 34% of max revenue</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">£47,400 / year · 31% of max revenue</div>
         </div>
         <div style="flex:1;min-width:200px;">
           <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Combined — needs</div>
           <div class="breakeven-bar">
-            <div class="breakeven-fill" style="width:61%;background:var(--green);">£94k — 61% occ</div>
+            <div class="breakeven-fill" style="width:57%;background:var(--green);">£88.4k — 57% occ</div>
           </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">46 of 75 units rented to break even</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">43 of 75 units rented to break even</div>
         </div>
       </div>
     </div>
@@ -1043,8 +1318,8 @@ footer strong { color: rgba(160,210,255,0.7); }
           <div class="scenario-occ">52 of 75 units</div>
         </div>
         <div class="scenario-body">
-          <div class="scenario-profit pos">£14,770</div>
-          <div class="scenario-detail">Revenue £108,570 · Before loan: £67,570 · After loan: +£14,770</div>
+          <div class="scenario-profit pos">£20,170</div>
+          <div class="scenario-detail">Revenue £108,570 · Running costs £41,000 · Loan £47,400 · Profit: +£20,170</div>
         </div>
       </div>
       <div class="scenario-card">
@@ -1053,8 +1328,8 @@ footer strong { color: rgba(160,210,255,0.7); }
           <div class="scenario-occ">56 of 75 units</div>
         </div>
         <div class="scenario-body">
-          <div class="scenario-profit pos">£22,525</div>
-          <div class="scenario-detail">Revenue £116,325 · Before loan: £75,325 · After loan: +£22,525</div>
+          <div class="scenario-profit pos">£27,925</div>
+          <div class="scenario-detail">Revenue £116,325 · Running costs £41,000 · Loan £47,400 · Profit: +£27,925</div>
         </div>
       </div>
       <div class="scenario-card">
@@ -1063,8 +1338,8 @@ footer strong { color: rgba(160,210,255,0.7); }
           <div class="scenario-occ">60 of 75 units</div>
         </div>
         <div class="scenario-body">
-          <div class="scenario-profit pos">£30,280</div>
-          <div class="scenario-detail">Revenue £124,080 · Before loan: £83,080 · After loan: +£30,280</div>
+          <div class="scenario-profit pos">£35,680</div>
+          <div class="scenario-detail">Revenue £124,080 · Running costs £41,000 · Loan £47,400 · Profit: +£35,680</div>
         </div>
       </div>
       <div class="scenario-card">
@@ -1074,8 +1349,8 @@ footer strong { color: rgba(160,210,255,0.7); }
           <div class="scenario-occ">64 of 75 units</div>
         </div>
         <div class="scenario-body" style="border:2px solid var(--gold-light);border-top:none;border-radius:0 0 8px 8px;">
-          <div class="scenario-profit pos" style="color:var(--gold);font-size:2rem;">£38,035</div>
-          <div class="scenario-detail">Revenue £131,835 · Before loan: £90,835 · After loan: +£38,035</div>
+          <div class="scenario-profit pos" style="color:var(--gold);font-size:2rem;">£43,435</div>
+          <div class="scenario-detail">Revenue £131,835 · Running costs £41,000 · Loan £47,400 · Profit: +£43,435</div>
         </div>
       </div>
       <div class="scenario-card">
@@ -1084,41 +1359,51 @@ footer strong { color: rgba(160,210,255,0.7); }
           <div class="scenario-occ">68 of 75 units</div>
         </div>
         <div class="scenario-body">
-          <div class="scenario-profit pos">£45,790</div>
-          <div class="scenario-detail">Revenue £139,590 · Before loan: £98,590 · After loan: +£45,790</div>
+          <div class="scenario-profit pos">£51,190</div>
+          <div class="scenario-detail">Revenue £139,590 · Running costs £41,000 · Loan £47,400 · Profit: +£51,190</div>
         </div>
       </div>
       <div class="scenario-card">
-        <div class="scenario-head" style="background:var(--green);position:relative;">
-          <div style="position:absolute;top:-1px;right:10px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:0 0 5px 5px;">Target Year 2</div>
-          <div class="scenario-label">100% occupancy + extras</div>
-          <div class="scenario-occ">75 units + services</div>
+        <div class="scenario-head green">
+          <div class="scenario-label">95% occupancy</div>
+          <div class="scenario-occ">71 of 75 units</div>
         </div>
         <div class="scenario-body">
-          <div class="scenario-profit pos">£61,300</div>
-          <div class="scenario-detail">Revenue £155,100 · Before loan: £114,100 · After loan: +£61,300</div>
+          <div class="scenario-profit pos">£58,945</div>
+          <div class="scenario-detail">Revenue £147,345 · Running costs £41,000 · Loan £47,400 · Profit: +£58,945</div>
+        </div>
+      </div>
+      <div class="scenario-card" style="grid-column:span 2;">
+        <div class="scenario-head" style="background:var(--green);position:relative;">
+          <div style="position:absolute;top:-1px;right:10px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:0 0 5px 5px;">Target Year 2</div>
+          <div class="scenario-label">100% occupancy</div>
+          <div class="scenario-occ">75 of 75 units</div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-profit pos">£66,700</div>
+          <div class="scenario-detail">Revenue £155,100 · Running costs £41,000 · Loan £47,400 · Profit: +£66,700</div>
         </div>
       </div>
     </div>
 
     <!-- FULL P&L TABLE -->
-    <div class="card-title" style="margin-bottom:10px;">Full P&L — current vs Year 1 vs Year 2</div>
-    <div class="table-wrap">
+    <div class="card-title" style="margin-bottom:10px;">Full P&amp;L — Startup vs Year 1 vs Year 2</div>
+    <div class="table-wrap" style="margin-bottom:8px;">
       <table class="profit-table">
         <thead>
           <tr><th>Item</th><th>Startup (0%)</th><th>Year 1 (85%)</th><th>Year 2 (100%)</th></tr>
         </thead>
         <tbody>
-          <tr><td style="font-weight:600;">10ft units (10 × £115)</td><td class="label">—</td><td>£11,730</td><td>£13,800</td></tr>
-          <tr><td style="font-weight:600;">20ft units (45 × £155)</td><td class="label">—</td><td>£71,145</td><td>£83,700</td></tr>
-          <tr><td style="font-weight:600;">40ft units (20 × £240)</td><td class="label">—</td><td>£48,960</td><td>£57,600</td></tr>
+          <tr><td style="font-weight:600;">10ft units (10 × £115 × 12)</td><td class="label">—</td><td>£11,730</td><td>£13,800</td></tr>
+          <tr><td style="font-weight:600;">20ft units (45 × £155 × 12)</td><td class="label">—</td><td>£71,145</td><td>£83,700</td></tr>
+          <tr><td style="font-weight:600;">40ft units (20 × £240 × 12)</td><td class="label">—</td><td>£48,960</td><td>£57,600</td></tr>
           <tr><td style="font-weight:600;color:var(--green);">Total revenue</td><td class="label">£0</td><td style="font-weight:700;color:var(--green);">£131,835</td><td style="font-weight:700;color:var(--green);">£155,100</td></tr>
           <tr><td style="font-weight:600;color:var(--red);">Total running costs</td><td class="label">£41,000</td><td style="color:var(--red);">£41,000</td><td style="color:var(--red);">£41,000</td></tr>
           <tr><td style="font-weight:600;">Profit before loan</td><td class="label">-£41,000</td><td style="font-weight:700;">£90,835</td><td style="font-weight:700;">£114,100</td></tr>
-          <tr><td style="font-weight:600;color:var(--red);">Loan repayments (annual)</td><td class="label">£52,800</td><td style="color:var(--red);">£52,800</td><td style="color:var(--red);">£52,800</td></tr>
+          <tr><td style="font-weight:600;color:var(--red);">Loan repayments (annual)</td><td class="label">£47,400</td><td style="color:var(--red);">£47,400</td><td style="color:var(--red);">£47,400</td></tr>
         </tbody>
         <tfoot>
-          <tr><td><strong>Net profit after loan</strong></td><td style="color:var(--red);font-weight:700;">-£93,800</td><td style="color:var(--green);font-weight:700;">+£38,035</td><td style="color:var(--green);font-weight:700;">+£61,300</td></tr>
+          <tr><td><strong>Net profit after loan</strong></td><td style="color:var(--red);font-weight:700;">-£88,400</td><td style="color:var(--green);font-weight:700;">+£43,435</td><td style="color:var(--green);font-weight:700;">+£66,700</td></tr>
         </tfoot>
       </table>
     </div>
@@ -1136,18 +1421,18 @@ footer strong { color: rgba(160,210,255,0.7); }
     <div class="metric-grid" style="margin-bottom:1.5rem;">
       <div class="metric">
         <div class="metric-label">Total project cost</div>
-        <div class="metric-value">£687,000</div>
-        <div class="metric-note">Land + containers + development</div>
+        <div class="metric-value">£683,450</div>
+        <div class="metric-note">£200k land (cash) + £483,450 development</div>
       </div>
       <div class="metric">
-        <div class="metric-label">Deposit (20%)</div>
-        <div class="metric-value">£137,400</div>
-        <div class="metric-note">Cash required at completion</div>
+        <div class="metric-label">Land (cash)</div>
+        <div class="metric-value">£200,000</div>
+        <div class="metric-note">125-year leasehold purchase</div>
       </div>
       <div class="metric">
-        <div class="metric-label">Loan amount</div>
-        <div class="metric-value">£549,600</div>
-        <div class="metric-note">Commercial development loan</div>
+        <div class="metric-label">Business loan</div>
+        <div class="metric-value">£483,450</div>
+        <div class="metric-note">Setup costs only — not land</div>
       </div>
       <div class="metric">
         <div class="metric-label">Interest rate</div>
@@ -1155,14 +1440,14 @@ footer strong { color: rgba(160,210,255,0.7); }
         <div class="metric-note">Typical commercial dev loan rate</div>
       </div>
       <div class="metric">
-        <div class="metric-label">Term</div>
-        <div class="metric-value">20 years</div>
-        <div class="metric-note">Reducing capital + interest</div>
+        <div class="metric-label">Annual repayment</div>
+        <div class="metric-value">£47,400</div>
+        <div class="metric-note">£3,950 per month</div>
       </div>
       <div class="metric gold">
-        <div class="metric-label">Annual repayment</div>
-        <div class="metric-value">£52,800</div>
-        <div class="metric-note">£4,400 per month</div>
+        <div class="metric-label">Monthly repayment</div>
+        <div class="metric-value">£3,950</div>
+        <div class="metric-note">Over 20-year term</div>
       </div>
     </div>
 
@@ -1174,53 +1459,54 @@ footer strong { color: rgba(160,210,255,0.7); }
         <tbody>
           <tr style="background:var(--cream-2);">
             <td style="font-weight:700;">Option A — Recommended<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Commercial dev loan, 20yr</span></td>
-            <td>£549,600</td>
+            <td>£483,450</td>
             <td>7.5% / 20yr</td>
-            <td style="font-weight:600;">£52,800</td>
-            <td style="font-weight:700;color:var(--green);">+£38,035</td>
+            <td style="font-weight:600;">£47,400</td>
+            <td style="font-weight:700;color:var(--green);">+£43,435</td>
           </tr>
           <tr>
             <td style="font-weight:700;">Option B<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Shorter term, 15yr</span></td>
-            <td>£549,600</td>
+            <td>£483,450</td>
             <td>7.5% / 15yr</td>
-            <td style="font-weight:600;">£61,200</td>
-            <td style="font-weight:700;color:var(--green);">+£29,635</td>
+            <td style="font-weight:600;">£55,200</td>
+            <td style="font-weight:700;color:var(--green);">+£35,635</td>
           </tr>
           <tr>
-            <td style="font-weight:700;">Option C<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Higher deposit (30%)</span></td>
-            <td>£480,900</td>
+            <td style="font-weight:700;">Option C<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Higher cash deposit — £600k total (+£200k extra cash)</span></td>
+            <td>£283,450</td>
             <td>7.0% / 20yr</td>
-            <td style="font-weight:600;">£44,800</td>
-            <td style="font-weight:700;color:var(--green);">+£46,035</td>
+            <td style="font-weight:600;">£26,600</td>
+            <td style="font-weight:700;color:var(--green);">+£64,235</td>
           </tr>
           <tr>
-            <td style="font-weight:700;">Option D<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Split: mortgage + asset finance</span></td>
-            <td>£549,600</td>
+            <td style="font-weight:700;">Option D<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Split: business loan + asset finance</span></td>
+            <td>£483,450</td>
             <td>Mixed rates</td>
-            <td style="font-weight:600;">£54,200 est.</td>
-            <td style="font-weight:700;color:var(--green);">+£36,635</td>
+            <td style="font-weight:600;">~£49,000 est.</td>
+            <td style="font-weight:700;color:var(--green);">~£41,835</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:1.5rem;">Option C assumes an additional £200k cash invested on top of the land purchase, reducing the loan to £283,450. Total cash commitment would be £400,000 (£200k land + £200k additional deposit). Profit at 85% increases significantly due to lower loan servicing cost.</p>
 
     <!-- RETURN ON INVESTMENT -->
-    <div class="card-title" style="margin-bottom:10px;">Return on the deposit (£137,400)</div>
+    <div class="card-title" style="margin-bottom:10px;">Return on the £200,000 cash investment</div>
     <div class="three-col" style="margin-bottom:1.5rem;">
       <div class="highlight">
-        <div class="highlight-num">28%</div>
-        <div class="highlight-label">Annual return on deposit at 85% occ</div>
-        <div class="highlight-text">£38,035 net profit on £137,400 invested. Compares to 4.5% in a best-buy savings account.</div>
+        <div class="highlight-num">22%</div>
+        <div class="highlight-label">Annual return at 85% occupancy</div>
+        <div class="highlight-text">£43,435 net profit on £200,000 invested. Compares to 4.5% in a best-buy savings account.</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-num">26%</div>
+        <div class="highlight-label">Annual return at 90% occupancy</div>
+        <div class="highlight-text">£51,190 net profit on £200,000 invested. Achievable within 12–18 months of opening with active marketing.</div>
       </div>
       <div class="highlight">
         <div class="highlight-num">33%</div>
-        <div class="highlight-label">Annual return on deposit at 90% occ</div>
-        <div class="highlight-text">£45,790 net profit. Achievable within 12–18 months of opening with active marketing.</div>
-      </div>
-      <div class="highlight">
-        <div class="highlight-num">45%</div>
-        <div class="highlight-label">Annual return on deposit at 100% occ</div>
-        <div class="highlight-text">£61,300 net profit. The 5-year capital case: land + containers worth significantly more with proven income.</div>
+        <div class="highlight-label">Annual return at 100% occupancy</div>
+        <div class="highlight-text">£66,700 net profit on £200,000 invested. The 5-year capital case: lease + containers worth significantly more with proven income.</div>
       </div>
     </div>
 
@@ -1229,34 +1515,34 @@ footer strong { color: rgba(160,210,255,0.7); }
       <div class="card-title">The asset appreciation case — Year 5</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px;">
         <div style="background:var(--cream);border-radius:var(--radius);padding:.9rem;">
-          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Purchase price</div>
-          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">£687,000</div>
-          <div style="font-size:12px;color:var(--muted);">Total development cost</div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Total development cost</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">£683,450</div>
+          <div style="font-size:12px;color:var(--muted);">Land (cash) + loan (development)</div>
         </div>
         <div style="background:var(--cream);border-radius:var(--radius);padding:.9rem;">
           <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Year 5 net profit</div>
-          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">£55,000 est.</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">£58,945 est.</div>
           <div style="font-size:12px;color:var(--muted);">Assuming 95% sustained occupancy</div>
         </div>
         <div style="background:var(--cream);border-radius:var(--radius);padding:.9rem;">
           <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Asset value @ 8% yield</div>
-          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green);">£687,000+</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green);">£736,000+</div>
           <div style="font-size:12px;color:var(--muted);">Commercial yield on proven income</div>
         </div>
         <div style="background:var(--cream-2);border-radius:var(--radius);padding:.9rem;">
-          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;">Mortgage paid down</div>
-          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#1a56a8;">~£75,000</div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;">Loan paid down</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#1a56a8;">~£65,000</div>
           <div style="font-size:12px;color:var(--amber);">Capital repaid in first 5 years</div>
         </div>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">Beyond income, the site itself grows in value as occupancy stabilises and income is proven. Freehold land in an enterprise park in Conwy has inherent long-term value independent of the containers. The containers can be sold, moved or repurposed at end-of-life. The land remains.</p>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">Beyond income, the site itself grows in value as occupancy stabilises and income is proven. A 125-year leasehold on an enterprise park in Conwy has inherent long-term value independent of the containers. The containers can be sold, moved or repurposed at end-of-life. The lease has 125 years of value remaining.</p>
     </div>
   </div>
 
   <!-- ── STRENGTHS & RISKS ── -->
-  <div class="section">
+  <div class="section" id="risks">
     <div class="section-label">
-      <span class="section-label-text">06 — Strengths & Risks</span>
+      <span class="section-label-text">06 — Strengths &amp; Risks</span>
       <span class="section-label-line"></span>
     </div>
     <h2>Honest assessment</h2>
@@ -1265,21 +1551,24 @@ footer strong { color: rgba(160,210,255,0.7); }
         <div class="card-title" style="margin-bottom:10px;color:var(--green);">Strengths</div>
         <div class="strength-list">
           <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Market demand proven by Lock Stock</strong> — they operate 25+ North Wales sites using the identical model. Demand is not theoretical.</div></div>
-          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Extremely low breakeven</strong> — 61% occupancy covers all costs including full loan repayment. Most businesses need 70–80% to survive.</div></div>
-          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Freehold land ownership</strong> — you own the asset outright. The land appreciates independently of the storage business on top of it.</div></div>
-          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Near-zero management once running</strong> — automated gate, online bookings, direct debit. Fits a 59-year-old investor who doesn't want to run a hands-on operation.</div></div>
-          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Enterprise park setting</strong> — existing infrastructure, business rates appeal, and B8 storage use should be achievable without complex planning battles.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Extremely low breakeven</strong> — 57% occupancy covers all costs including full loan repayment. Most businesses need 70–80% to survive.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>125-year leasehold land ownership</strong> — functionally equivalent to freehold for the investment horizon. The lease runs far beyond any realistic operating period.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Planning already granted for industrial development</strong> — no application risk, no delay, no planning cost. This is not speculation.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Mains services already connected</strong> — reduced setup cost and faster build timeline.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Near-zero management once running</strong> — automated gate, online bookings, direct debit. Fits an investor who doesn't want to run a hands-on operation.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Enterprise park setting</strong> — quality neighbours (North Wales Fire &amp; Rescue, Pharma Group, Synlab Group) and established business infrastructure.</div></div>
           <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Conwy tourism premium</strong> — Snowdonia gateway location supports year-round demand from holiday lets, outdoor sports, and seasonal storage needs.</div></div>
         </div>
       </div>
       <div>
         <div class="card-title" style="margin-bottom:10px;color:var(--red);">Risks to consider</div>
         <div class="strength-list">
-          <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>Planning permission required</strong> — B8 storage use on an enterprise park is usually achievable but not guaranteed. Engage a planning consultant before purchase.</div></div>
           <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>Build-up period</strong> — you won't hit 85% occupancy on day one. Budget for 6–12 months of ramp-up where revenue is below loan cost. A 6-month interest-only period on the loan resolves this.</div></div>
           <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>Lock Stock competition</strong> — they're an established brand with a site in Abergele nearby. You'll need to compete on price or location convenience. Conwy is not served by them directly — your advantage.</div></div>
+          <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>Service charge TBC</strong> — the estate service charge has not been confirmed. Get the full figure from BA Commercial before exchange. This is a known unknown, not a surprise risk.</div></div>
           <div class="strength-item risk"><span class="strength-icon">!</span><div><strong>Business rates uncertainty</strong> — the £12,000 business rates estimate is based on comparable sites. A VOA assessment could be higher. Get a rates specialist to review before committing.</div></div>
           <div class="strength-item risk"><span class="strength-icon">!</span><div><strong>Interest rate exposure</strong> — a 7.5% fixed rate over 20 years is the assumption. Variable rate loans would expose the business to rate increases. Fix the rate.</div></div>
+          <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>VAT on land purchase</strong> — VAT may be applicable on the £200,000 land purchase price. Confirm with BA Commercial and a solicitor before exchange of contracts.</div></div>
         </div>
       </div>
     </div>
@@ -1299,17 +1588,17 @@ footer strong { color: rgba(160,210,255,0.7); }
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-label">Immediate — Week 1</div>
-            <div class="timeline-text"><strong>Call BA Commercial</strong> and request full details on Plot 6 Tre Morfa. Ask specifically: current planning permission status, any restrictive covenants, whether B8 storage use is included or needs an application. Get the legal pack.</div>
+            <div class="timeline-text"><strong>Call Howard Cole at BA Commercial</strong> (07387 647578 / <a href="mailto:howard.cole@bacommercial.com">howard.cole@bacommercial.com</a>) and confirm: full service charge amount, VAT position on land purchase, leasehold assignment terms, and who holds the freehold. Get the legal pack.</div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-label">Week 1–2</div>
-            <div class="timeline-text"><strong>Engage a North Wales planning consultant</strong> for a pre-application enquiry with Conwy County Borough Council. Establish whether B8 storage use on this plot is permitted development or requires a full application. Cost: £500–£1,500 for a desktop assessment.</div>
+            <div class="timeline-text"><strong>Confirm planning status in writing</strong> — planning permission for industrial development is already granted. Verify the specific conditions of that permission with Conwy County Borough Council to confirm no restrictions apply to container storage use.</div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-label">Week 2–3</div>
-            <div class="timeline-text"><strong>Approach commercial lenders</strong> — Lloyds Commercial, NatWest Business, Shawbrook, or a commercial mortgage broker. Present the business plan, land details, and confirmed Lock Stock comparable pricing. Get indicative terms in writing.</div>
+            <div class="timeline-text"><strong>Approach commercial lenders</strong> — Lloyds Commercial, NatWest Business, Shawbrook, or a commercial mortgage broker. Present the business plan, land details, and confirmed Lock Stock comparable pricing. Get indicative terms in writing for £483,450 over 20 years at 7.5%.</div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
@@ -1319,12 +1608,12 @@ footer strong { color: rgba(160,210,255,0.7); }
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-label">Month 2</div>
-            <div class="timeline-text"><strong>Make an offer on the land</strong>, subject to planning. If planning is confirmed as permitted development, offer at or near asking price and move quickly — this site is publicly listed and will attract other interest.</div>
+            <div class="timeline-text"><strong>Make an offer on the land</strong> — the agreed price is £200,000 against a £250,000 asking price. Confirm this offer in writing. Appoint a commercial solicitor to handle the 125-year leasehold conveyancing and review all conditions before exchange.</div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-label">Month 3–4</div>
-            <div class="timeline-text"><strong>Appoint a contractor</strong> for hardstanding, drainage, fencing and power connection. Order containers from a UK supplier (20ft containers are typically 4–6 weeks delivery, 40ft slightly longer). Get signage and website live.</div>
+            <div class="timeline-text"><strong>Appoint a contractor</strong> for hardstanding, drainage, fencing and services connection. Order containers from a UK supplier (20ft containers are typically 4–6 weeks delivery, 40ft slightly longer). Get signage and website live.</div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot" style="background:var(--green-light);"></div>
@@ -1341,12 +1630,12 @@ footer strong { color: rgba(160,210,255,0.7); }
         <div class="card">
           <div class="card-title">Key contacts to line up</div>
           <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
-            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>🏗</span><div><strong>BA Commercial Chartered Surveyors</strong> — selling agent for the land. First call.</div></div>
-            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>📋</span><div><strong>Conwy County Borough Council Planning</strong> — pre-application enquiry on B8 use.</div></div>
-            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>🏦</span><div><strong>Commercial mortgage broker</strong> — Shawbrook, Aldermore, or NatWest Business for indicative terms.</div></div>
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>🏗</span><div><strong>Howard Cole — BA Commercial</strong> — 07387 647578 / 01244 351212 / <a href="mailto:howard.cole@bacommercial.com" style="color:#1a56a8;">howard.cole@bacommercial.com</a>. First call.</div></div>
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>📋</span><div><strong>Conwy County Borough Council Planning</strong> — confirm the specific conditions of the granted planning permission for industrial development.</div></div>
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>🏦</span><div><strong>Commercial mortgage broker</strong> — Shawbrook, Aldermore, or NatWest Business for indicative terms on £483,450 over 20 years.</div></div>
             <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>📦</span><div><strong>Container suppliers</strong> — Adaptainer, Tiger Containers, or Cleveland Containers for UK pricing on 10/20/40ft units.</div></div>
             <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>💡</span><div><strong>Lock Stock HQ Denbigh</strong> — 0808 100 1292 — enquire about Site Finder's Fee / franchise model.</div></div>
-            <div style="padding:.6rem 0;display:flex;gap:10px;"><span>⚖</span><div><strong>Commercial solicitor</strong> — for land purchase, planning conditions and loan documentation.</div></div>
+            <div style="padding:.6rem 0;display:flex;gap:10px;"><span>⚖</span><div><strong>Commercial solicitor</strong> — for 125-year leasehold purchase, planning conditions review, and loan documentation.</div></div>
           </div>
         </div>
       </div>
@@ -1360,24 +1649,24 @@ footer strong { color: rgba(160,210,255,0.7); }
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#90c8ff;margin-bottom:.75rem;">Investment Summary</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
         <div>
-          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">£137,400</div>
-          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Cash deposit required</div>
+          <div class="summary-num" style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">£200,000</div>
+          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Cash land purchase — 125yr leasehold</div>
         </div>
         <div>
-          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">£38,035</div>
+          <div class="summary-num" style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">£43,435</div>
           <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Net profit/yr at 85% occupancy</div>
         </div>
         <div>
-          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">61%</div>
+          <div class="summary-num" style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">57%</div>
           <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Breakeven occupancy</div>
         </div>
         <div>
-          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">28%</div>
-          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Annual return on deposit</div>
+          <div class="summary-num" style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">22%</div>
+          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Annual return on £200k cash</div>
         </div>
       </div>
       <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(90,158,232,0.15);font-size:13.5px;color:rgba(160,200,255,0.75);max-width:800px;line-height:1.75;">
-        This is a genuine commercial opportunity in a proven market, at a confirmed land price, with real competitor pricing data, in a location with structural demand drivers. The numbers work at 61% occupancy. The upside is significant. The management burden is minimal. And the investor already has the infrastructure to run it at near-zero incremental cost.
+        This is a genuine commercial opportunity in a proven market, at a confirmed land price, with real competitor pricing data, in a location with structural demand drivers. Planning is already granted. Mains services are already connected. The numbers work at 57% occupancy. The upside is significant. The management burden is minimal. And the investor already has the infrastructure to run it at near-zero incremental cost.
       </div>
     </div>
   </div>
@@ -1387,7 +1676,8 @@ footer strong { color: rgba(160,210,255,0.7); }
 <footer>
   <strong>Tre Morfa Container Storage — Investment Opportunity Document</strong><br>
   Prepared for private review only. All financial projections are illustrative estimates based on publicly available market data and should be independently verified.<br>
-  This document does not constitute regulated financial advice. Consult a qualified independent financial adviser and commercial solicitor before committing capital.
+  This document does not constitute regulated financial advice. Consult a qualified independent financial adviser and commercial solicitor before committing capital.<br>
+  Land tenure: 125-year leasehold. VAT position on land purchase to be confirmed with BA Commercial before exchange of contracts.
 </footer>
 
 </body>
