@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tre Morfa — Site Layout with TLC HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a1628;
+  --steel: #1a56a8;
+  --blue-dark: #0f3070;
+  --blue-mid: #1a4a8a;
+  --blue-light: #2a6ab0;
+  --tlc: #e8780a;
+  --tlc-dark: #b85a00;
+  --tlc-light: rgba(232,120,10,0.18);
+  --green: #0f6b3a;
+  --border: rgba(90,158,232,0.2);
+  --muted: rgba(140,190,255,0.5);
+  --white: #ffffff;
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: #0a1628;
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  background: #050e1f;
+  border-bottom: 2px solid var(--steel);
+  display: flex; align-items: center;
+  padding: 0 1.25rem;
+  flex-shrink: 0;
+  height: 44px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: #5a9ee8;
+  padding-right: 1.2rem; margin-right: 1.2rem;
+  border-right: 1px solid rgba(90,158,232,0.25);
+  white-space: nowrap; flex-shrink: 0;
+}
+nav a {
+  color: rgba(180,210,255,0.65);
+  text-decoration: none;
+  font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0 0.75rem;
+  white-space: nowrap; flex-shrink: 0;
+  transition: color .15s;
+}
+nav a:hover { color: #90c0ff; }
+nav a.active { color: #90c8ff; }
+.nav-badge {
+  margin-left: auto; flex-shrink: 0;
+  background: var(--tlc);
+  color: #fff;
+  font-size: 9.5px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 2px;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: #071530;
+  border-bottom: 1px solid rgba(90,158,232,0.15);
+  display: flex; flex-wrap: nowrap;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.stats-bar::-webkit-scrollbar { display: none; }
+.stat-item {
+  padding: 0.6rem 1.1rem;
+  border-right: 1px solid rgba(90,158,232,0.1);
+  display: flex; flex-direction: column;
+  min-width: 130px; flex-shrink: 0;
+}
+.stat-item:last-child { border-right: none; }
+.stat-label {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: #90c8ff; line-height: 1;
+}
+.stat-note { font-size: 9.5px; color: rgba(120,170,255,0.4); margin-top: 2px; }
+.stat-item.tlc .stat-value { color: var(--tlc); }
+.stat-item.grn .stat-value { color: #4ad890; }
+
+/* ── MAIN LAYOUT ── */
+.main-layout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── SITE PLAN ── */
+.plan-wrapper {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: #081220;
+}
+#site-plan {
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+}
+.container-unit { cursor: pointer; }
+.container-unit rect, .container-unit polygon {
+  transition: filter .1s;
+}
+.container-unit:hover rect,
+.container-unit:hover polygon {
+  filter: brightness(1.5);
+  stroke-width: 2 !important;
+}
+.tlc-block { cursor: pointer; }
+.tlc-block:hover .tlc-body { filter: brightness(1.2); }
+.interactive:hover .i-body { filter: brightness(1.4); }
+.interactive { cursor: pointer; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 264px; flex-shrink: 0;
+  background: #071530;
+  border-left: 1px solid rgba(90,158,232,0.15);
+  overflow-y: auto;
+  padding: 12px 10px;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(90,158,232,0.2); border-radius: 2px; }
+.sb-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9.5px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(90,158,232,0.1);
+  margin-bottom: 8px;
+}
+.sb-divider {
+  border: none; border-top: 1px solid rgba(90,158,232,0.08);
+  margin: 10px 0;
+}
+
+/* TLC card */
+.tlc-card {
+  background: rgba(232,120,10,0.1);
+  border: 1px solid rgba(232,120,10,0.35);
+  border-radius: 6px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+.tlc-card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13.5px; font-weight: 800;
+  color: var(--tlc);
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+}
+.tlc-card-sub {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,180,80,0.5);
+  margin-bottom: 7px;
+}
+.tlc-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; padding: 3px 0;
+  border-bottom: 1px solid rgba(232,120,10,0.1);
+  color: rgba(255,210,140,0.75);
+}
+.tlc-row:last-child { border-bottom: none; }
+.tlc-row strong { color: #ffb060; font-weight: 600; }
+
+/* Legend rows */
+.lg-section { margin-bottom: 8px; }
+.lg-heading {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(140,190,255,0.35);
+  margin-bottom: 5px;
+}
+.lg-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 5px 7px;
+  border-radius: 3px;
+  margin-bottom: 3px;
+  background: rgba(255,255,255,0.025);
+}
+.lg-swatch {
+  width: 26px; height: 14px; border-radius: 2px;
+  flex-shrink: 0; margin-top: 2px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.lg-text { font-size: 11px; line-height: 1.35; color: rgba(200,225,255,0.75); }
+.lg-sub { font-size: 10px; color: rgba(140,190,255,0.4); display: block; }
+.cctv-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ff4040; border: 1.5px solid rgba(255,80,80,0.5);
+  flex-shrink: 0; margin-top: 3px;
+}
+.road-swatch {
+  width: 26px; height: 14px; background: #1a1a1a;
+  border-radius: 2px; flex-shrink: 0; margin-top: 2px;
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative; overflow: hidden;
+}
+.road-swatch::after {
+  content: '';
+  position: absolute; top: 50%; left: 2px; right: 2px;
+  height: 1px; background: rgba(255,215,0,0.5);
+  transform: translateY(-50%);
+}
+
+/* ── TOOLTIP ── */
+.tooltip {
+  position: fixed;
+  background: #0a1628;
+  border: 1px solid rgba(90,158,232,0.4);
+  border-radius: 6px;
+  padding: 9px 12px;
+  min-width: 175px; max-width: 240px;
+  pointer-events: none;
+  z-index: 999;
+  display: none;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+}
+.tooltip.tlc-tip { border-color: rgba(232,120,10,0.55); }
+.tooltip.cctv-tip { border-color: rgba(255,60,60,0.4); }
+.tt-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  color: #90c8ff; margin-bottom: 5px;
+}
+.tooltip.tlc-tip .tt-title { color: var(--tlc); }
+.tooltip.cctv-tip .tt-title { color: #ff8080; }
+.tt-row {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-size: 11px; padding: 2.5px 0;
+  color: rgba(170,210,255,0.7);
+  border-bottom: 1px solid rgba(90,158,232,0.08);
+}
+.tt-row:last-child { border-bottom: none; }
+.tt-row strong { color: #b8d8ff; font-weight: 600; text-align: right; }
+
+/* ── MOBILE ── */
+@media (max-width: 820px) {
+  body { overflow: auto; height: auto; }
+  .main-layout { flex-direction: column; overflow: visible; }
+  .plan-wrapper { overflow: visible; min-height: 320px; }
+  .sidebar {
+    width: 100%; border-left: none;
+    border-top: 1px solid rgba(90,158,232,0.15);
+    max-height: none;
+  }
+}
+@media (max-width: 500px) {
+  .stat-item { min-width: 110px; padding: 0.5rem 0.75rem; }
+  .stat-value { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tre Morfa</div>
+  <a href="index.html">Investment Doc</a>
+  <a href="site-layout.html" class="active">Site Layout</a>
+  <div class="nav-badge">TLC HQ · 2026</div>
+</nav>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-label">Total site</div>
+    <div class="stat-value">33,541</div>
+    <div class="stat-note">sq ft freehold · Conwy LL32</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-label">Storage units</div>
+    <div class="stat-value">64</div>
+    <div class="stat-note">10ft / 20ft / 40ft mix</div>
+  </div>
+  <div class="stat-item tlc">
+    <div class="stat-label">TLC Office</div>
+    <div class="stat-value">4,640</div>
+    <div class="stat-note">sq ft · 29 × 20ft containers</div>
+  </div>
+  <div class="stat-item grn">
+    <div class="stat-label">Site utilisation</div>
+    <div class="stat-value">82%</div>
+    <div class="stat-note">27,500 sq ft developed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-label">Remaining land</div>
+    <div class="stat-value">~6,041</div>
+    <div class="stat-note">sq ft · landscaping / future</div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- SITE PLAN -->
+  <div class="plan-wrapper">
+    <svg id="site-plan" viewBox="0 0 846 718" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- TLC hatch pattern showing container modules -->
+        <pattern id="tlc-modules" x="0" y="0" width="46.33" height="54" patternUnits="userSpaceOnUse">
+          <rect width="46.33" height="54" fill="none" stroke="rgba(232,120,10,0.2)" stroke-width="0.8"/>
+        </pattern>
+        <!-- Parking stripe -->
+        <pattern id="park-stripe" x="0" y="0" width="38" height="1" patternUnits="userSpaceOnUse">
+          <rect width="38" height="72" fill="none"/>
+          <line x1="0" y1="0" x2="0" y2="72" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+        </pattern>
+        <!-- Ground grass texture -->
+        <pattern id="grass" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+          <rect width="10" height="10" fill="#1e2d1e"/>
+          <line x1="0" y1="5" x2="10" y2="5" stroke="rgba(50,90,50,0.3)" stroke-width="0.5"/>
+        </pattern>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- ======================================================= -->
+      <!-- SITE GROUND & PERIMETER                                  -->
+      <!-- ======================================================= -->
+      <!-- Outer grass/ground -->
+      <rect x="0" y="0" width="846" height="718" fill="url(#grass)"/>
+      <!-- Perimeter fence/wall -->
+      <rect x="0" y="0" width="846" height="718" fill="none" stroke="#3a6a3a" stroke-width="8"/>
+      <!-- Inner hardstanding -->
+      <rect x="8" y="8" width="830" height="702" fill="#282e26" rx="1"/>
+      <!-- Fence inner dashed line -->
+      <rect x="8" y="8" width="830" height="702" fill="none" stroke="#2d4a2d" stroke-width="1.5" stroke-dasharray="10,5"/>
+
+      <!-- ======================================================= -->
+      <!-- ROADS                                                    -->
+      <!-- ======================================================= -->
+      <!-- Main access road (full width, above entrance zone) -->
+      <rect x="8" y="516" width="830" height="44" fill="#191a17"/>
+      <!-- Road centre line -->
+      <line x1="8" y1="538" x2="838" y2="538" stroke="#c8a800" stroke-width="1.2" stroke-dasharray="22,14" opacity="0.7"/>
+      <!-- Road edge lines -->
+      <line x1="8" y1="517" x2="838" y2="517" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <line x1="8" y1="559" x2="838" y2="559" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <!-- Road label -->
+      <text x="400" y="535" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="rgba(200,168,0,0.4)" letter-spacing="0.15em" text-anchor="middle">MAIN SITE ACCESS ROAD</text>
+
+      <!-- Internal service roads between container rows -->
+      <!-- A→B -->
+      <rect x="8" y="46" width="830" height="18" fill="#1e201c"/>
+      <!-- B→C -->
+      <rect x="8" y="96" width="830" height="18" fill="#1e201c"/>
+      <!-- C→split -->
+      <rect x="8" y="146" width="830" height="16" fill="#1e201c"/>
+      <!-- Right-side only (D→E, E→F, F→G, G→H) -->
+      <rect x="296" y="194" width="542" height="16" fill="#1e201c"/>
+      <rect x="296" y="244" width="542" height="16" fill="#1e201c"/>
+      <rect x="296" y="294" width="542" height="16" fill="#1e201c"/>
+      <rect x="296" y="344" width="542" height="16" fill="#1e201c"/>
+      <!-- Service lane running N-S between TLC and storage (x=286-296) -->
+      <rect x="286" y="162" width="10" height="354" fill="#1c1e1a"/>
+
+      <!-- Row labels -->
+      <text x="826" y="32" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW A</text>
+      <text x="826" y="82" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW B</text>
+      <text x="826" y="132" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW C</text>
+      <text x="826" y="182" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW D</text>
+      <text x="826" y="232" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW E</text>
+      <text x="826" y="282" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW F</text>
+      <text x="826" y="322" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW G</text>
+      <text x="826" y="372" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.35)" letter-spacing="0.1em" text-anchor="end">ROW H</text>
+
+      <!-- Service road labels -->
+      <text x="14" y="59" font-family="Barlow Condensed,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.15)" letter-spacing="0.1em">SERVICE ROAD</text>
+      <text x="14" y="109" font-family="Barlow Condensed,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.15)" letter-spacing="0.1em">SERVICE ROAD</text>
+      <text x="14" y="158" font-family="Barlow Condensed,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.15)" letter-spacing="0.1em">SERVICE ROAD</text>
+
+      <!-- ======================================================= -->
+      <!-- TLC OFFICE BLOCK                                         -->
+      <!-- ======================================================= -->
+      <!-- Shadow -->
+      <rect x="18" y="168" width="272" height="252" rx="3" fill="rgba(0,0,0,0.4)"/>
+      <!-- Main body — TLC block: y=162 to y=414 (h=252, represents ~4,640 sq ft) -->
+      <rect class="tlc-body" x="14" y="162" width="272" height="252" rx="2" fill="#b45a00" opacity="0.92"/>
+      <!-- Module grid overlay -->
+      <rect x="14" y="162" width="272" height="252" rx="2" fill="url(#tlc-modules)" opacity="1"/>
+      <!-- Top accent bar -->
+      <rect x="14" y="162" width="272" height="5" rx="2" fill="#e8780a"/>
+      <!-- Bright border -->
+      <rect x="14" y="162" width="272" height="252" rx="2" fill="none" stroke="#e8780a" stroke-width="2.5"/>
+      <!-- Inner highlight -->
+      <rect x="20" y="168" width="260" height="1" fill="rgba(255,200,100,0.35)"/>
+
+      <!-- TLC window/facade rows (showing office modules) -->
+      <rect x="26" y="178" width="248" height="26" rx="2" fill="rgba(255,200,80,0.07)" stroke="rgba(232,120,10,0.18)" stroke-width="0.8"/>
+      <rect x="26" y="212" width="248" height="26" rx="2" fill="rgba(255,200,80,0.07)" stroke="rgba(232,120,10,0.18)" stroke-width="0.8"/>
+      <rect x="26" y="246" width="248" height="26" rx="2" fill="rgba(255,200,80,0.07)" stroke="rgba(232,120,10,0.18)" stroke-width="0.8"/>
+      <rect x="26" y="280" width="248" height="26" rx="2" fill="rgba(255,200,80,0.07)" stroke="rgba(232,120,10,0.18)" stroke-width="0.8"/>
+      <!-- Window glints row 1 -->
+      <rect x="28" y="180" width="38" height="22" rx="1" fill="rgba(255,230,150,0.07)"/>
+      <rect x="72" y="180" width="38" height="22" rx="1" fill="rgba(255,230,150,0.07)"/>
+      <rect x="116" y="180" width="38" height="22" rx="1" fill="rgba(255,230,150,0.07)"/>
+      <rect x="160" y="180" width="38" height="22" rx="1" fill="rgba(255,230,150,0.07)"/>
+      <rect x="204" y="180" width="38" height="22" rx="1" fill="rgba(255,230,150,0.07)"/>
+
+      <!-- Main TLC label — centred vertically in block -->
+      <text x="150" y="333" font-family="Barlow Condensed,sans-serif" font-size="26" font-weight="800" fill="rgba(255,255,255,0.92)" text-anchor="middle" letter-spacing="0.06em" filter="url(#glow)">TLC HQ</text>
+      <text x="150" y="352" font-family="Barlow Condensed,sans-serif" font-size="10.5" font-weight="600" fill="rgba(255,200,120,0.8)" text-anchor="middle" letter-spacing="0.1em">TENDER LOVING CARE LTD</text>
+      <text x="150" y="368" font-family="Barlow,sans-serif" font-size="9.5" fill="rgba(255,180,80,0.65)" text-anchor="middle">4,640 sq ft · 29 × 20ft containers</text>
+      <text x="150" y="383" font-family="Barlow,sans-serif" font-size="9.5" fill="rgba(255,180,80,0.55)" text-anchor="middle">35 desks · admin / HR / coordination</text>
+
+      <!-- Entrance canopy on south face of TLC block (y=414) -->
+      <rect x="88" y="408" width="124" height="10" rx="1" fill="#e8780a" opacity="0.85"/>
+      <rect x="88" y="418" width="124" height="6" rx="1" fill="rgba(232,120,10,0.4)"/>
+      <text x="150" y="432" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(255,200,100,0.65)" text-anchor="middle" letter-spacing="0.1em">RECEPTION / ENTRANCE</text>
+
+      <!-- Invisible hover target for TLC block -->
+      <rect class="tlc-block" x="14" y="162" width="272" height="260" rx="2" fill="transparent" stroke="none"
+        data-type="tlc"
+        data-label="TLC HQ"
+        data-sq="4,640 sq ft"
+        data-units="29 × 20ft containers"
+        data-desks="35"
+        data-staff="200 (30–40 on-site)"
+        data-cost="£487,200"/>
+
+      <!-- ======================================================= -->
+      <!-- TLC DEDICATED PARKING (between TLC block & main road)   -->
+      <!-- y=440–510, left side                                     -->
+      <!-- ======================================================= -->
+      <rect x="14" y="440" width="178" height="72" rx="1" fill="#1e2a18" stroke="rgba(232,120,10,0.3)" stroke-width="1.5"/>
+      <line x1="44"  y1="440" x2="44"  y2="512" stroke="rgba(255,255,255,0.13)" stroke-width="0.8"/>
+      <line x1="74"  y1="440" x2="74"  y2="512" stroke="rgba(255,255,255,0.13)" stroke-width="0.8"/>
+      <line x1="104" y1="440" x2="104" y2="512" stroke="rgba(255,255,255,0.13)" stroke-width="0.8"/>
+      <line x1="134" y1="440" x2="134" y2="512" stroke="rgba(255,255,255,0.13)" stroke-width="0.8"/>
+      <line x1="164" y1="440" x2="164" y2="512" stroke="rgba(255,255,255,0.13)" stroke-width="0.8"/>
+      <text x="103" y="480" font-family="Barlow Condensed,sans-serif" font-size="18" font-weight="700" fill="rgba(232,120,10,0.28)" text-anchor="middle">P</text>
+      <text x="103" y="496" font-family="Barlow Condensed,sans-serif" font-size="7.5" font-weight="700" fill="rgba(232,120,10,0.55)" text-anchor="middle" letter-spacing="0.08em">TLC STAFF PARKING</text>
+      <text x="103" y="507" font-family="Barlow,sans-serif" font-size="7" fill="rgba(232,120,10,0.35)" text-anchor="middle">6 dedicated spaces</text>
+
+      <rect class="interactive" x="14" y="440" width="178" height="72" fill="transparent"
+        data-type="parking" data-label="TLC Dedicated Parking" data-spaces="6" data-access="TLC staff only · separate from customers"/>
+
+      <!-- ======================================================= -->
+      <!-- CUSTOMER PARKING (centre, between road and storage)      -->
+      <!-- y=440–510                                                -->
+      <!-- ======================================================= -->
+      <rect x="200" y="440" width="224" height="72" rx="1" fill="#1e2018" stroke="rgba(90,158,232,0.22)" stroke-width="1.5"/>
+      <line x1="228" y1="440" x2="228" y2="512" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+      <line x1="256" y1="440" x2="256" y2="512" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+      <line x1="284" y1="440" x2="284" y2="512" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+      <line x1="312" y1="440" x2="312" y2="512" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+      <line x1="340" y1="440" x2="340" y2="512" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+      <line x1="368" y1="440" x2="368" y2="512" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+      <line x1="396" y1="440" x2="396" y2="512" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+      <text x="312" y="480" font-family="Barlow Condensed,sans-serif" font-size="18" font-weight="700" fill="rgba(90,158,232,0.25)" text-anchor="middle">P</text>
+      <text x="312" y="496" font-family="Barlow Condensed,sans-serif" font-size="7.5" font-weight="700" fill="rgba(90,158,232,0.45)" text-anchor="middle" letter-spacing="0.08em">CUSTOMER PARKING</text>
+      <text x="312" y="507" font-family="Barlow,sans-serif" font-size="7" fill="rgba(90,158,232,0.28)" text-anchor="middle">8 spaces · storage customers</text>
+
+      <rect class="interactive" x="200" y="440" width="224" height="72" fill="transparent"
+        data-type="parking" data-label="Customer Parking" data-spaces="8" data-access="Storage customers · free · open hours"/>
+
+      <!-- ======================================================= -->
+      <!-- SITE OFFICE / RECEPTION (storage, east side)             -->
+      <!-- ======================================================= -->
+      <rect x="686" y="440" width="152" height="72" rx="2" fill="#0f2248" stroke="rgba(90,158,232,0.4)" stroke-width="1.5"/>
+      <rect x="686" y="440" width="152" height="4" rx="2" fill="#1a56a8"/>
+      <text x="762" y="474" font-family="Barlow Condensed,sans-serif" font-size="12" font-weight="700" fill="rgba(140,190,255,0.8)" text-anchor="middle" letter-spacing="0.06em">SITE OFFICE</text>
+      <text x="762" y="487" font-family="Barlow,sans-serif" font-size="8.5" fill="rgba(120,170,255,0.5)" text-anchor="middle">Storage bookings &amp; reception</text>
+      <text x="762" y="499" font-family="Barlow,sans-serif" font-size="8.5" fill="rgba(120,170,255,0.4)" text-anchor="middle">20ft container fit-out</text>
+
+      <rect class="interactive" x="686" y="440" width="152" height="72" fill="transparent"
+        data-type="office" data-label="Site Office / Reception"/>
+
+      <!-- ======================================================= -->
+      <!-- ENTRANCE GATE (in main road, centre)                     -->
+      <!-- ======================================================= -->
+      <!-- Gate gap: road y=516-560, gate at x=380-466 -->
+      <rect x="380" y="516" width="106" height="44" fill="#191a17"/>
+      <!-- Gate barrier arms -->
+      <rect x="380" y="530" width="46" height="7" rx="1" fill="#ffd700" opacity="0.88"/>
+      <rect x="440" y="530" width="46" height="7" rx="1" fill="#ffd700" opacity="0.88"/>
+      <!-- Gate posts -->
+      <rect x="379" y="516" width="5" height="44" fill="#888" rx="1"/>
+      <rect x="482" y="516" width="5" height="44" fill="#888" rx="1"/>
+      <!-- Direction arrows -->
+      <polygon points="432,548 432,558 426,553" fill="rgba(255,215,0,0.45)"/>
+      <polygon points="435,548 435,558 441,553" fill="rgba(255,215,0,0.45)"/>
+      <!-- Gate label -->
+      <text x="433" y="572" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="rgba(255,215,0,0.6)" text-anchor="middle" letter-spacing="0.1em">ENTRANCE GATE</text>
+      <text x="433" y="583" font-family="Barlow,sans-serif" font-size="7.5" fill="rgba(255,215,0,0.32)" text-anchor="middle">24/7 · Electric · PIN + fob</text>
+
+      <rect class="interactive" x="380" y="516" width="106" height="70" fill="transparent"
+        data-type="gate" data-label="Main Entrance Gate"/>
+
+      <!-- Approach driveway from gate to site perimeter (south) -->
+      <rect x="392" y="560" width="82" height="140" fill="#1c1e1a" opacity="0.7"/>
+      <line x1="433" y1="560" x2="433" y2="700" stroke="#c8a800" stroke-width="0.8" stroke-dasharray="10,8" opacity="0.35"/>
+      <!-- Entry signage -->
+      <text x="433" y="650" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.18)" text-anchor="middle" letter-spacing="0.12em">TRE MORFA STORAGE</text>
+      <!-- Landscaping strips either side of approach -->
+      <rect x="8" y="560" width="384" height="132" fill="#1e2a1a" opacity="0.6"/>
+      <rect x="474" y="560" width="364" height="132" fill="#1e2a1a" opacity="0.6"/>
+
+      <!-- ======================================================= -->
+      <!-- CCTV MARKERS (8 cameras)                                 -->
+      <!-- ======================================================= -->
+      <!-- NW corner (top-left) -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — NW Corner" data-coverage="North fence &amp; Row A west" transform="translate(22,22)">
+        <circle r="7" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4.5" fill="#ff4444"/><circle r="2" fill="#fff" opacity="0.9"/>
+        <text x="10" y="4" font-family="Barlow Condensed,sans-serif" font-size="7" font-weight="700" fill="#ff8080" letter-spacing="0.1em">CCTV</text>
+      </g>
+      <!-- NE corner (top-right) -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — NE Corner" data-coverage="North fence &amp; Row A east" transform="translate(820,22)">
+        <circle r="7" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4.5" fill="#ff4444"/><circle r="2" fill="#fff" opacity="0.9"/>
+        <text x="-30" y="4" font-family="Barlow Condensed,sans-serif" font-size="7" font-weight="700" fill="#ff8080" letter-spacing="0.1em">CCTV</text>
+      </g>
+      <!-- SW corner (bottom-left) -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — SW Corner" data-coverage="TLC south face, entrance approach" transform="translate(22,694)">
+        <circle r="7" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4.5" fill="#ff4444"/><circle r="2" fill="#fff" opacity="0.9"/>
+        <text x="10" y="-4" font-family="Barlow Condensed,sans-serif" font-size="7" font-weight="700" fill="#ff8080" letter-spacing="0.1em">CCTV</text>
+      </g>
+      <!-- SE corner (bottom-right) -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — SE Corner" data-coverage="Entrance gate &amp; east perimeter" transform="translate(820,694)">
+        <circle r="7" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4.5" fill="#ff4444"/><circle r="2" fill="#fff" opacity="0.9"/>
+        <text x="-30" y="-4" font-family="Barlow Condensed,sans-serif" font-size="7" font-weight="700" fill="#ff8080" letter-spacing="0.1em">CCTV</text>
+      </g>
+      <!-- Centre-north (above Row A) -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — Centre North" data-coverage="Rows A–C full width overview" transform="translate(420,14)">
+        <circle r="6" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4" fill="#ff4444"/><circle r="1.8" fill="#fff" opacity="0.9"/>
+      </g>
+      <!-- TLC entrance / reception area -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — TLC Entrance" data-coverage="TLC HQ reception, TLC parking" transform="translate(150,437)">
+        <circle r="6" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4" fill="#ff4444"/><circle r="1.8" fill="#fff" opacity="0.9"/>
+        <text x="9" y="4" font-family="Barlow Condensed,sans-serif" font-size="7" font-weight="700" fill="#ff8080" letter-spacing="0.1em">CCTV</text>
+      </g>
+      <!-- Entrance gate -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — Entrance Gate" data-coverage="Gate, customer parking, site approach" transform="translate(433,512)">
+        <circle r="6" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4" fill="#ff4444"/><circle r="1.8" fill="#fff" opacity="0.9"/>
+      </g>
+      <!-- East spine (rows D–H) -->
+      <g class="cctv-marker interactive" data-type="cctv" data-label="CCTV — East Spine" data-coverage="Rows D–H east-side overview" transform="translate(820,260)">
+        <circle r="6" fill="#ff2828" filter="url(#soft-glow)" opacity="0.65"/>
+        <circle r="4" fill="#ff4444"/><circle r="1.8" fill="#fff" opacity="0.9"/>
+        <text x="-30" y="-6" font-family="Barlow Condensed,sans-serif" font-size="7" font-weight="700" fill="#ff8080" letter-spacing="0.1em">CCTV</text>
+      </g>
+
+      <!-- ======================================================= -->
+      <!-- COMPASS + SCALE BAR                                      -->
+      <!-- ======================================================= -->
+      <g transform="translate(760,630)">
+        <circle cx="0" cy="0" r="18" fill="rgba(10,22,40,0.75)" stroke="rgba(90,158,232,0.2)" stroke-width="1"/>
+        <text x="0" y="-5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" font-weight="800" fill="#90c8ff">N</text>
+        <polygon points="0,-14 3,-4 0,-7 -3,-4" fill="#90c8ff" opacity="0.8"/>
+        <polygon points="0,14 3,4 0,7 -3,4" fill="rgba(90,158,232,0.28)"/>
+        <text x="0" y="22" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="rgba(90,158,232,0.28)">S</text>
+      </g>
+      <!-- Scale bar -->
+      <g transform="translate(640,690)">
+        <line x1="0" y1="0" x2="80" y2="0" stroke="rgba(140,190,255,0.45)" stroke-width="1.5"/>
+        <line x1="0" y1="-4" x2="0" y2="4" stroke="rgba(140,190,255,0.45)" stroke-width="1.5"/>
+        <line x1="80" y1="-4" x2="80" y2="4" stroke="rgba(140,190,255,0.45)" stroke-width="1.5"/>
+        <text x="40" y="-6" text-anchor="middle" font-family="Barlow,sans-serif" font-size="8" fill="rgba(140,190,255,0.4)">approx. 80ft</text>
+      </g>
+
+      <!-- Containers added by JS below -->
+      <g id="containers-layer"></g>
+    </svg>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- SIDEBAR LEGEND                                          -->
+  <!-- ======================================================= -->
+  <div class="sidebar">
+    <div class="sb-title">Site Legend &amp; Key</div>
+
+    <!-- TLC HQ card -->
+    <div class="tlc-card">
+      <div class="tlc-card-title">TLC HQ</div>
+      <div class="tlc-card-sub">Tender Loving Care Ltd · Domiciliary Care</div>
+      <div class="tlc-row"><span>Floor area</span><strong>4,640 sq ft</strong></div>
+      <div class="tlc-row"><span>Containers</span><strong>29 × 20ft units</strong></div>
+      <div class="tlc-row"><span>Desks provided</span><strong>35 workstations</strong></div>
+      <div class="tlc-row"><span>Staff (on-site)</span><strong>30–40 admin / HQ</strong></div>
+      <div class="tlc-row"><span>Total employees</span><strong>200 (field-based)</strong></div>
+      <div class="tlc-row"><span>Container cost</span><strong>29 × £1,800 = £52,200</strong></div>
+      <div class="tlc-row"><span>Fit-out cost</span><strong>29 × £15,000 = £435,000</strong></div>
+      <div class="tlc-row"><span>Total build cost</span><strong>£487,200</strong></div>
+      <div class="tlc-row"><span>Parking</span><strong>6 dedicated spaces</strong></div>
+      <div class="tlc-row"><span>Location</span><strong>Near entrance (west)</strong></div>
+    </div>
+
+    <hr class="sb-divider">
+
+    <!-- Storage containers -->
+    <div class="lg-section">
+      <div class="lg-heading">Storage Units — 64 total</div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#0f3070;"></div>
+        <div class="lg-text">
+          40ft Large · 14 units
+          <span class="lg-sub">320 sq ft each · £240/mo · £2,880/yr</span>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#1a4a8a;"></div>
+        <div class="lg-text">
+          20ft Medium · 40 units
+          <span class="lg-sub">160 sq ft each · £155/mo · £1,860/yr</span>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#2a6ab0;"></div>
+        <div class="lg-text">
+          10ft Small · 10 units
+          <span class="lg-sub">80 sq ft each · £115/mo · £1,380/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sb-divider">
+
+    <!-- TLC office in legend -->
+    <div class="lg-section">
+      <div class="lg-heading">Office Block</div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#e8780a;"></div>
+        <div class="lg-text">
+          TLC HQ Office Block
+          <span class="lg-sub">4,640 sq ft · amber colour on plan</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sb-divider">
+
+    <!-- Roads & infrastructure -->
+    <div class="lg-section">
+      <div class="lg-heading">Infrastructure</div>
+      <div class="lg-row">
+        <div class="road-swatch"></div>
+        <div class="lg-text">
+          Service roads
+          <span class="lg-sub">Between container rows · hardstanding</span>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#191a17;border-color:rgba(200,168,0,0.3);"></div>
+        <div class="lg-text">
+          Main access road
+          <span class="lg-sub">24/7 access · lit · full-width</span>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#1e2a18;border-color:rgba(232,120,10,0.3);"></div>
+        <div class="lg-text">
+          TLC parking · 6 spaces
+          <span class="lg-sub">Dedicated · separate from customers</span>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#1e2018;border-color:rgba(90,158,232,0.25);"></div>
+        <div class="lg-text">
+          Customer parking · 8 spaces
+          <span class="lg-sub">Near entrance · free access</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sb-divider">
+
+    <!-- CCTV -->
+    <div class="lg-section">
+      <div class="lg-heading">Security</div>
+      <div class="lg-row">
+        <div class="cctv-dot"></div>
+        <div class="lg-text">
+          CCTV camera · 8 positions
+          <span class="lg-sub">24/7 HD recording · remote monitoring</span>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-swatch" style="background:#3a6a3a;border-color:rgba(60,106,60,0.5);"></div>
+        <div class="lg-text">
+          Perimeter fence
+          <span class="lg-sub">Palisade · electric gate · intercom</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sb-divider">
+
+    <!-- Revenue summary -->
+    <div class="lg-section">
+      <div class="lg-heading">Revenue at 100% occupancy</div>
+      <div class="lg-row" style="background:rgba(15,48,112,0.3);">
+        <div class="lg-text" style="width:100%;">
+          14 × 40ft: <strong style="color:#90c8ff;float:right;">£40,320/yr</strong>
+        </div>
+      </div>
+      <div class="lg-row" style="background:rgba(26,74,138,0.25);">
+        <div class="lg-text" style="width:100%;">
+          40 × 20ft: <strong style="color:#90c8ff;float:right;">£74,400/yr</strong>
+        </div>
+      </div>
+      <div class="lg-row" style="background:rgba(42,106,176,0.2);">
+        <div class="lg-text" style="width:100%;">
+          10 × 10ft: <strong style="color:#90c8ff;float:right;">£13,800/yr</strong>
+        </div>
+      </div>
+      <div class="lg-row" style="background:rgba(26,86,168,0.35);border:1px solid rgba(90,158,232,0.2);border-radius:3px;">
+        <div class="lg-text" style="width:100%;font-weight:600;">
+          Total (100% occ): <strong style="color:#90c8ff;float:right;">£128,520/yr</strong>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sb-divider">
+    <div style="font-size:9.5px;color:rgba(120,170,255,0.35);line-height:1.6;">
+      Storage reduced from 75 → 64 units to accommodate TLC HQ. Hover or tap any element on the site plan for details.
+    </div>
+  </div>
+
+</div><!-- /main-layout -->
+
+<!-- TOOLTIP -->
+<div class="tooltip" id="tooltip">
+  <div class="tt-title" id="tt-title">Unit</div>
+  <div id="tt-body"></div>
+</div>
+
+<script>
+// ── CONTAINER DEFINITIONS ──
+const TYPES = {
+  '40ft': { w:120, h:30, fill:'#0f3070', stroke:'rgba(90,158,232,0.35)', sqft:'320', rent:'£240/mo', yr:'£2,880/yr' },
+  '20ft': { w:60,  h:30, fill:'#1a4a8a', stroke:'rgba(90,158,232,0.3)',  sqft:'160', rent:'£155/mo', yr:'£1,860/yr' },
+  '10ft': { w:30,  h:30, fill:'#2a6ab0', stroke:'rgba(160,210,255,0.25)', sqft:'80',  rent:'£115/mo', yr:'£1,380/yr' },
+};
+
+// Row definitions: id, y, x0 (left edge), type, count, gap
+const ROWS = [
+  { id:'A', y:14,  x0:14,  type:'40ft', count:6,  gap:5 },
+  { id:'B', y:64,  x0:14,  type:'20ft', count:12, gap:4 },
+  { id:'C', y:112, x0:14,  type:'20ft', count:12, gap:4 },
+  { id:'D', y:162, x0:296, type:'20ft', count:8,  gap:4 },
+  { id:'E', y:210, x0:296, type:'40ft', count:4,  gap:5 },
+  { id:'F', y:258, x0:296, type:'40ft', count:4,  gap:5 },
+  { id:'G', y:306, x0:296, type:'10ft', count:10, gap:4 },
+  { id:'H', y:354, x0:296, type:'20ft', count:8,  gap:4 },
+];
+
+const NS = 'http://www.w3.org/2000/svg';
+const layer = document.getElementById('containers-layer');
+
+function makeSVGEl(tag, attrs) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+// Generate all containers
+let unitNumber = 0;
+ROWS.forEach(row => {
+  const def = TYPES[row.type];
+  const slot = def.w + row.gap;
+  for (let i = 0; i < row.count; i++) {
+    unitNumber++;
+    const x = row.x0 + i * slot;
+    const y = row.y;
+    const g = makeSVGEl('g', {
+      class: 'container-unit',
+      'data-type': row.type,
+      'data-row': row.id,
+      'data-unit': `${row.id}${i+1}`,
+      'data-sqft': def.sqft,
+      'data-rent': def.rent,
+      'data-yr': def.yr,
+    });
+    // Main rect
+    const rect = makeSVGEl('rect', {
+      x, y, width: def.w, height: def.h,
+      rx: 2,
+      fill: def.fill,
+      stroke: def.stroke,
+      'stroke-width': 1,
+    });
+    g.appendChild(rect);
+    // Label text (only 40ft and 20ft, not 10ft — too small)
+    if (row.type !== '10ft') {
+      const txt = makeSVGEl('text', {
+        x: x + def.w / 2,
+        y: y + def.h / 2 + 3.5,
+        'text-anchor': 'middle',
+        'font-family': 'Barlow Condensed,sans-serif',
+        'font-size': row.type === '40ft' ? 8 : 7,
+        'font-weight': '700',
+        fill: 'rgba(255,255,255,0.45)',
+        'letter-spacing': '0.08em',
+        'pointer-events': 'none',
+      });
+      txt.textContent = row.type.toUpperCase();
+      g.appendChild(txt);
+    }
+    // Door line (right edge detail)
+    const door = makeSVGEl('line', {
+      x1: x + def.w - 2, y1: y + 4,
+      x2: x + def.w - 2, y2: y + def.h - 4,
+      stroke: 'rgba(255,255,255,0.12)',
+      'stroke-width': 1,
+    });
+    g.appendChild(door);
+    layer.appendChild(g);
+  }
+});
+
+// ── TOOLTIP LOGIC ──
+const svg = document.getElementById('site-plan');
+const tooltip = document.getElementById('tooltip');
+const ttTitle = document.getElementById('tt-title');
+const ttBody = document.getElementById('tt-body');
+
+function buildContent(el) {
+  const d = el.dataset;
+  const type = d.type;
+
+  if (type === 'tlc') {
+    tooltip.className = 'tooltip tlc-tip';
+    ttTitle.textContent = 'TLC HQ — Office Block';
+    ttBody.innerHTML = row('Occupant','Tender Loving Care Ltd') +
+      row('Floor area','4,640 sq ft') +
+      row('Containers','29 × 20ft') +
+      row('Desks','35 workstations') +
+      row('Staff on-site','30–40 admin / management') +
+      row('All employees','200 (field-based)') +
+      row('Build cost','£487,200 total');
+    return;
+  }
+  if (type === 'cctv') {
+    tooltip.className = 'tooltip cctv-tip';
+    ttTitle.textContent = d.label || 'CCTV Camera';
+    ttBody.innerHTML = row('Coverage', d.coverage || 'Full zone') +
+      row('Recording','24/7 HD') +
+      row('Monitoring','Remote professional') +
+      row('Retention','30 days');
+    return;
+  }
+  if (type === 'parking') {
+    tooltip.className = 'tooltip';
+    ttTitle.textContent = d.label || 'Parking';
+    ttBody.innerHTML = row('Spaces', d.spaces) + row('Access', d.access);
+    return;
+  }
+  if (type === 'gate') {
+    tooltip.className = 'tooltip';
+    ttTitle.textContent = 'Entrance Gate';
+    ttBody.innerHTML = row('Type','Electric barrier') +
+      row('Access','24/7 · PIN + fob') +
+      row('Intercom','Yes — remotely monitored') +
+      row('CCTV','Yes — gate camera');
+    return;
+  }
+  if (type === 'office') {
+    tooltip.className = 'tooltip';
+    ttTitle.textContent = 'Site Office / Reception';
+    ttBody.innerHTML = row('Function','Customer reception') +
+      row('Hours','Mon–Sat 8am–6pm') +
+      row('Unit','20ft container fit-out') +
+      row('After hours','Automated gate only');
+    return;
+  }
+  // Storage container
+  tooltip.className = 'tooltip';
+  ttTitle.textContent = (d.type||'') + ' Storage Unit ' + (d.unit||'');
+  ttBody.innerHTML = row('Floor area', (d.sqft||'') + ' sq ft') +
+    row('Monthly rent', d.rent||'') +
+    row('Annual revenue', d.yr||'') +
+    row('Access','24/7 · personal padlock') +
+    row('Row', d.row||'');
+}
+
+function row(label, val) {
+  return `<div class="tt-row"><span>${label}</span><strong>${val}</strong></div>`;
+}
+
+function positionTooltip(clientX, clientY) {
+  tooltip.style.display = 'block';
+  const tw = tooltip.offsetWidth;
+  const th = tooltip.offsetHeight;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  let lx = clientX + 16;
+  let ly = clientY - 12;
+  if (lx + tw > vw - 8) lx = clientX - tw - 16;
+  if (ly + th > vh - 8) ly = vh - th - 8;
+  if (ly < 8) ly = 8;
+  tooltip.style.left = lx + 'px';
+  tooltip.style.top = ly + 'px';
+}
+
+// Mouse events
+svg.addEventListener('mousemove', function(e) {
+  const target = e.target.closest('.container-unit, .tlc-block, .cctv-marker, .interactive');
+  if (target) {
+    buildContent(target);
+    positionTooltip(e.clientX, e.clientY);
+  } else {
+    tooltip.style.display = 'none';
+  }
+});
+
+svg.addEventListener('mouseleave', () => tooltip.style.display = 'none');
+
+// Move tooltip with mouse
+svg.addEventListener('mousemove', function(e) {
+  if (tooltip.style.display === 'block') {
+    positionTooltip(e.clientX, e.clientY);
+  }
+});
+
+// Touch events
+svg.addEventListener('touchstart', function(e) {
+  const touch = e.touches[0];
+  const target = document.elementFromPoint(touch.clientX, touch.clientY);
+  const el = target && target.closest('.container-unit, .tlc-block, .cctv-marker, .interactive');
+  if (el) {
+    e.preventDefault();
+    buildContent(el);
+    positionTooltip(touch.clientX, touch.clientY);
+  }
+}, { passive: false });
+
+document.addEventListener('touchend', () => {
+  setTimeout(() => tooltip.style.display = 'none', 1800);
+});
+</script>
+
+</body>
+</html>
