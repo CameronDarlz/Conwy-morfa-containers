@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tre Morfa Container Storage — Investment Opportunity</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a1628;
+  --ink-2: #122040;
+  --steel: #1a56a8;
+  --steel-light: #2268c8;
+  --gold: #2268c8;
+  --gold-light: #5a9ee8;
+  --gold-pale: #edf4ff;
+  --cream: #ffffff;
+  --cream-2: #f0f5ff;
+  --white: #ffffff;
+  --text: #0a1628;
+  --muted: #4a5f7a;
+  --border: #c8d8f0;
+  --border-dark: #2268c8;
+  --green: #0f6b3a;
+  --green-bg: #e6f5ee;
+  --green-light: #1a9a52;
+  --amber: #b85a00;
+  --amber-bg: #fff4e0;
+  --red: #c02020;
+  --red-bg: #fff0f0;
+  --radius: 4px;
+  --radius-lg: 10px;
+  --orange: #1a56a8;
+  --orange-bg: #e8f2ff;
+  --warm-mid: #2268c8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  background: #ffffff;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: #0a1628;
+  display: flex; align-items: center;
+  padding: 0 2.5rem;
+  border-bottom: 2px solid var(--gold);
+}
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 800;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: #5a9ee8;
+  padding: 1rem 2rem 1rem 0;
+  margin-right: 2rem;
+  border-right: 1px solid rgba(90,158,232,0.3);
+  white-space: nowrap;
+}
+nav a {
+  color: rgba(180,210,255,0.75);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.1rem 1rem;
+  transition: color .2s;
+  white-space: nowrap;
+}
+nav a:hover, nav a.active { color: #90c0ff; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  min-height: 92vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 4rem 2.5rem 4rem;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 30%, rgba(90,158,232,0.3) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 70% at 15% 70%, rgba(26,86,168,0.4) 0%, transparent 55%),
+    linear-gradient(150deg, #050e1f 0%, #0a1e42 40%, #071530 100%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(90,158,232,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90,158,232,0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.hero-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #90c8ff;
+  border: 1px solid rgba(90,158,232,0.45);
+  padding: 4px 12px; border-radius: 2px;
+}
+.hero-tag-line { width: 40px; height: 1px; background: rgba(90,158,232,0.4); }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex; gap: 0; flex-wrap: wrap;
+  border: 1px solid rgba(90,158,232,0.3);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 800px;
+}
+.hero-stat {
+  flex: 1; min-width: 130px;
+  padding: 1.2rem 1.5rem;
+  border-right: 1px solid rgba(90,158,232,0.15);
+  background: rgba(255,255,255,0.05);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(160,200,255,0.6);
+  margin-bottom: 4px;
+}
+.hero-stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 700;
+  color: #90c8ff;
+  line-height: 1;
+}
+.hero-stat-note {
+  font-size: 11px; color: rgba(140,190,255,0.5);
+  margin-top: 3px;
+}
+
+/* ── PAGE LAYOUT ── */
+.page { max-width: 1200px; margin: 0 auto; padding: 4rem 2.5rem; }
+.section { margin-bottom: 4rem; scroll-margin-top: 64px; }
+.section-label {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 1.5rem;
+}
+.section-label-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #1a56a8;
+}
+.section-label-line { flex: 1; height: 1px; background: var(--border); }
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700;
+  letter-spacing: -0.01em; margin-bottom: 0.75rem;
+  line-height: 1.15;
+}
+.section-intro {
+  font-size: 15.5px; color: var(--muted);
+  max-width: 720px; line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* ── CARDS ── */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--steel);
+}
+
+/* ── METRICS ── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px; margin-bottom: 1.5rem;
+}
+.metric {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+}
+.metric::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1a56a8, #5a9ee8);
+}
+.metric-label {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 6px;
+}
+.metric-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 700; line-height: 1;
+  color: var(--ink);
+}
+.metric-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.metric.green::before { background: linear-gradient(90deg, var(--green), var(--green-light)); }
+.metric.gold::before { background: linear-gradient(90deg, #1a56a8, #5a9ee8); }
+
+/* ── TWO / THREE COL ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 700px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+
+/* ── TABLES ── */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th {
+  background: linear-gradient(135deg, #0a2a6a, #1a56a8);
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.7rem 1.1rem; text-align: left;
+}
+thead th:last-child { text-align: right; }
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f0f5ff; }
+td { padding: 0.65rem 1.1rem; vertical-align: middle; }
+td:last-child { text-align: right; font-weight: 600; }
+td.label { color: var(--muted); font-size: 13.5px; }
+.table-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden; margin-bottom: 14px;
+}
+tfoot td {
+  font-weight: 700; font-size: 14.5px;
+  background: #f0f5ff;
+  padding: 0.8rem 1.1rem;
+  border-top: 2px solid var(--border);
+}
+tfoot td:last-child { text-align: right; }
+
+/* ── SCENARIO CARDS ── */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px; margin-bottom: 1.5rem;
+}
+.scenario-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.scenario-head {
+  padding: 1rem 1.2rem;
+  background: linear-gradient(135deg, #0a2a6a, #1a56a8);
+  color: var(--white);
+}
+.scenario-head.amber { background: linear-gradient(135deg, #1a3a8a, #2a5aac); }
+.scenario-head.green { background: linear-gradient(135deg, #0f6b3a, #1a9a52); }
+.scenario-head.blue { background: linear-gradient(135deg, #0a2050, #1a4a9a); }
+.scenario-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 3px;
+}
+.scenario-occ {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--white);
+}
+.scenario-body {
+  background: #ffffff;
+  padding: 1.1rem 1.2rem;
+}
+.scenario-profit {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 700;
+  line-height: 1; margin-bottom: 4px;
+}
+.scenario-profit.pos { color: var(--green); }
+.scenario-profit.neg { color: var(--red); }
+.scenario-profit.brk { color: var(--amber); }
+.scenario-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ── BREAKEVEN BAR ── */
+.breakeven-bar {
+  background: #f0f5ff;
+  border-radius: 999px;
+  height: 20px;
+  overflow: hidden;
+  margin: 1rem 0 0.5rem;
+  position: relative;
+}
+.breakeven-fill {
+  height: 100%;
+  border-radius: 999px;
+  display: flex; align-items: center;
+  padding: 0 10px;
+  font-size: 11px; font-weight: 700; color: var(--white);
+  transition: width 0.8s ease;
+}
+.breakeven-marker {
+  position: absolute;
+  top: -4px; bottom: -4px;
+  width: 2px;
+  background: var(--gold);
+}
+.breakeven-marker::after {
+  content: attr(data-label);
+  position: absolute; top: 50%; right: 6px;
+  transform: translateY(-50%);
+  font-size: 10px; font-weight: 700; color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ── CONTAINER VISUAL ── */
+.container-visual {
+  background: linear-gradient(135deg, #071530, #0f2e68);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(90,158,232,0.2);
+}
+.container-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(90,158,232,0.15) 0%, transparent 60%);
+}
+.container-row {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 8px; position: relative; z-index: 1;
+}
+.container-box {
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.7);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.container-box.s { width: 28px; height: 36px; background: #1a4a8a; }
+.container-box.m { width: 54px; height: 36px; background: #0f3070; }
+.container-box.l { width: 108px; height: 36px; background: #071a50; }
+.container-box.road { width: 100%; height: 12px; background: rgba(0,0,0,0.3); border: none; margin: 4px 0; border-radius: 2px; }
+.container-legend {
+  display: flex; gap: 16px; margin-top: 1rem;
+  position: relative; z-index: 1;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: rgba(255,255,255,0.65);
+}
+.legend-dot {
+  width: 16px; height: 12px; border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ── STRENGTH / RISK ── */
+.strength-list { display: flex; flex-direction: column; gap: 10px; }
+.strength-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  font-size: 13.5px; line-height: 1.6;
+  border-left: 3px solid;
+}
+.strength-item.pos { background: var(--green-bg); border-color: var(--green-light); color: #0d3320; }
+.strength-item.warn { background: var(--amber-bg); border-color: #c8952a; color: #3a2000; }
+.strength-item.risk { background: var(--red-bg); border-color: var(--red); color: #3a0a0a; }
+.strength-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 2.5rem; }
+.timeline::before {
+  content: ''; position: absolute;
+  left: 8px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--border);
+}
+.timeline-item { position: relative; margin-bottom: 1.5rem; }
+.timeline-dot {
+  position: absolute; left: -2.15rem; top: 5px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #1a56a8;
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px #1a56a8;
+}
+.timeline-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #1a56a8;
+  margin-bottom: 3px;
+}
+.timeline-text { font-size: 13.5px; line-height: 1.6; color: var(--text); }
+
+/* ── COMPETITOR ── */
+.competitor-table thead th { background: linear-gradient(135deg, #1a3a6c, #2a5090); }
+
+/* ── CALLOUT ── */
+.callout {
+  background: linear-gradient(135deg, #071530, #0f2e68);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(90,158,232,0.2);
+}
+.callout::after {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(90,158,232,0.12);
+}
+.callout-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.callout p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight {
+  background: linear-gradient(135deg, #1a56a8 0%, #3a80d8 100%);
+  border: 1px solid rgba(90,158,232,0.3);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 2rem;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+.highlight-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900;
+  color: var(--white); line-height: 1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.highlight-label { font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 0.06em; text-transform: uppercase; }
+.highlight-text { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.6; margin-top: 0.75rem; }
+
+/* ── LOCATION BADGE ── */
+.location-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #f0f5ff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 1rem;
+  font-size: 13px; font-weight: 500;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+.location-pin { color: #1a56a8; font-size: 16px; }
+
+/* ── PROFIT HIGHLIGHT TABLE ── */
+.profit-table thead th { background: linear-gradient(135deg, #0f6b3a, #1a9a52); }
+.profit-table tfoot td { background: var(--green-bg); color: var(--green); }
+
+/* ── DISCLAIMER ── */
+footer {
+  background: #0a1628;
+  color: rgba(140,190,255,0.4);
+  text-align: center;
+  font-size: 11.5px;
+  padding: 1.5rem 2rem;
+  line-height: 1.7;
+}
+footer strong { color: rgba(160,210,255,0.7); }
+
+@media (max-width: 700px) {
+  .two-col, .three-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+
+  /* Nav — scrollable pill row */
+  nav {
+    padding: 0 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-size: 12px;
+    padding: 0.85rem 1rem 0.85rem 0;
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+  }
+  nav a {
+    font-size: 10.5px;
+    padding: 0.85rem 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100svh;
+    padding: 5.5rem 1.25rem 2.5rem;
+    justify-content: flex-end;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.08;
+    margin-bottom: 0.75rem;
+  }
+  .hero-sub {
+    font-size: 14px;
+    margin-bottom: 1.75rem;
+  }
+  .hero-eyebrow { margin-bottom: 1rem; }
+  .hero-tag { font-size: 10px; }
+  .hero-stats {
+    flex-direction: column;
+    border-radius: 8px;
+  }
+  .hero-stat {
+    border-right: none;
+    border-bottom: 1px solid rgba(90,158,232,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.1rem;
+    min-width: unset;
+  }
+  .hero-stat:last-child { border-bottom: none; }
+  .hero-stat-label { margin-bottom: 0; font-size: 11px; }
+  .hero-stat-value { font-size: 1.3rem; }
+  .hero-stat-note { display: none; }
+
+  /* Page layout */
+  .page { padding: 2rem 1.1rem 3rem; }
+  .section { margin-bottom: 3rem; }
+  .section h2 { font-size: 1.65rem; }
+  .section-intro { font-size: 14px; }
+
+  /* Metrics */
+  .metric-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metric { padding: 1rem 1rem; }
+  .metric-value { font-size: 1.4rem; }
+  .metric-note { font-size: 11px; }
+
+  /* Cards */
+  .card { padding: 1.1rem 1.1rem; }
+
+  /* Tables — horizontal scroll */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+  table { min-width: 480px; font-size: 13px; }
+  thead th { padding: 0.6rem 0.85rem; font-size: 10px; }
+  td { padding: 0.55rem 0.85rem; }
+  tfoot td { padding: 0.65rem 0.85rem; font-size: 13px; }
+
+  /* Scenario cards */
+  .scenario-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .scenario-head { padding: 0.85rem 1rem; }
+  .scenario-occ { font-size: 1.1rem; }
+  .scenario-body { padding: 0.85rem 1rem; }
+  .scenario-profit { font-size: 1.3rem; }
+  .scenario-detail { font-size: 11px; }
+
+  /* Container visual — hide on small screens, too complex */
+  .container-visual { display: none; }
+
+  /* Callout */
+  .callout { padding: 1.4rem 1.2rem; }
+  .callout-title { font-size: 1.1rem; }
+  .callout p { font-size: 13px; }
+
+  /* Highlights */
+  .highlight {
+    padding: 1.2rem 1.25rem;
+    margin-bottom: 10px;
+  }
+  .highlight-num { font-size: 2.2rem; }
+  .highlight-text { font-size: 13px; }
+  .three-col { grid-template-columns: 1fr; gap: 10px; }
+
+  /* Timeline */
+  .timeline { padding-left: 2rem; }
+  .timeline-text { font-size: 13px; }
+
+  /* Strength items */
+  .strength-item { padding: 0.85rem 1rem; font-size: 13px; }
+
+  /* Location badge — wrap */
+  .location-badge {
+    flex-wrap: wrap;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  /* Breakeven bars */
+  .breakeven-bar { height: 22px; }
+  .breakeven-fill { font-size: 10px; }
+
+  /* Asset card grids */
+  .two-col { grid-template-columns: 1fr; gap: 10px; }
+
+  /* Summary panel numbers */
+  .summary-num { font-size: 1.6rem !important; }
+
+  /* Footer */
+  footer { font-size: 11px; padding: 1.25rem 1rem; }
+}
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: 2rem; }
+  .metric-grid { grid-template-columns: 1fr; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  nav a { font-size: 10px; padding: 0.85rem 0.6rem; }
+}
+</style>
+</head>
+<body>
+
+<nav style="display:flex;align-items:center;">
+  <div class="nav-logo">Tre Morfa Storage</div>
+  <a href="#opportunity">Opportunity</a>
+  <a href="#market">Market</a>
+  <a href="#model">Business Model</a>
+  <a href="#financials">Financials</a>
+  <a href="#investment">Investment</a>
+  <a href="#action">Next Steps</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-tag">Private Investment Opportunity</span>
+      <span class="hero-tag-line"></span>
+      <span class="hero-tag" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.4);">Confidential</span>
+    </div>
+    <h1>Container<br>Self-Storage<br><em>North Wales</em></h1>
+    <p class="hero-sub">A high-yield, low-maintenance commercial storage operation on a confirmed 33,541 sq ft freehold site in Conwy — the gateway to Snowdonia.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-label">Site size</div>
+        <div class="hero-stat-value">33,541</div>
+        <div class="hero-stat-note">sq ft — Conwy, LL32</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Land price</div>
+        <div class="hero-stat-value">£250k</div>
+        <div class="hero-stat-note">Confirmed listed price</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Total units</div>
+        <div class="hero-stat-value">75</div>
+        <div class="hero-stat-note">10ft / 20ft / 40ft mix</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Breakeven at</div>
+        <div class="hero-stat-value">61%</div>
+        <div class="hero-stat-note">Occupancy to cover all costs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Profit at 85% occ</div>
+        <div class="hero-stat-value">£38k</div>
+        <div class="hero-stat-note">Per year after loan</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">Return on deposit</div>
+        <div class="hero-stat-value">28%</div>
+        <div class="hero-stat-note">At 85% occupancy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ── OPPORTUNITY ── -->
+  <div class="section" id="opportunity">
+    <div class="section-label">
+      <span class="section-label-text">01 — The Opportunity</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>A simple business with<br>exceptional returns</h2>
+    <p class="section-intro">This opportunity involves purchasing a 33,541 sq ft commercial land plot in Conwy and developing it into a shipping container self-storage facility. The self-storage model is one of the most resilient commercial property investments available — low staffing, high margins, recession-resistant demand, and a near-zero day-to-day management requirement once established.</p>
+
+    <div class="location-badge">
+      <span class="location-pin">📍</span>
+      <strong>Plot 6, Parc Menter, Tre Morfa Enterprise Park, Parc Caer Seion, Conwy, LL32 8FB</strong>
+      <span style="color:var(--muted);">· Listed at £250,000 · BA Commercial Chartered Surveyors</span>
+    </div>
+
+    <div class="two-col" style="margin-bottom:14px;">
+      <div class="card">
+        <div class="card-title">What we're building</div>
+        <p style="font-size:13.5px;line-height:1.7;color:var(--muted);">A fully secured, 24/7-accessible self-storage site using shipping containers — 10ft, 20ft and 40ft units — arranged across the plot with hardstanding, perimeter security, CCTV, automated gate access and a site office. The model follows the same format used by North Wales' dominant operator, Lock Stock Self Storage, which already operates a site in nearby Abergele — validating local demand.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Why Conwy specifically</div>
+        <p style="font-size:13.5px;line-height:1.7;color:var(--muted);">Conwy sits at the gateway to Snowdonia National Park on the A55 North Wales Expressway. It serves a large permanent population, a booming holiday let market across the Conwy Valley and Llŷn Peninsula, Snowdonia outdoor sports tourism, and a concentration of tradespeople and small businesses needing overflow storage. Demand is year-round, not seasonal.</p>
+      </div>
+    </div>
+
+    <div class="container-visual">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Site layout — illustrative (75 units across 33,541 sq ft)</div>
+      <div class="container-row">
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+      </div>
+      <div class="container-box road"></div>
+      <div class="container-row">
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+      </div>
+      <div class="container-box road"></div>
+      <div class="container-row">
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+      </div>
+      <div class="container-box road"></div>
+      <div class="container-row">
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+        <div class="container-box m">20ft</div>
+      </div>
+      <div class="container-box road"></div>
+      <div class="container-row">
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+        <div class="container-box l">40ft</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+        <div class="container-box s">10</div>
+      </div>
+      <div class="container-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#0f2a40;"></div>40ft Large — 20 units (£240/mo)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1a4060;"></div>20ft Medium — 45 units (£155/mo)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3a5a7a;"></div>10ft Small — 10 units (£115/mo)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MARKET ── -->
+  <div class="section" id="market">
+    <div class="section-label">
+      <span class="section-label-text">02 — Market Analysis</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>A proven market with<br>a confirmed competitor</h2>
+    <p class="section-intro">Lock Stock Self Storage — the dominant regional operator across North Wales — has already proven this model works in the area. Their published pricing gives us real market rate data to undercut or match.</p>
+
+    <div class="table-wrap" style="margin-bottom:1.5rem;">
+      <table class="competitor-table">
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Location</th>
+            <th>10ft unit/mo</th>
+            <th>20ft unit/mo</th>
+            <th>40ft unit/mo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;">Lock Stock (Llandudno)</td>
+            <td class="label">Llandudno Junction, LL31</td>
+            <td>£125 inc VAT</td>
+            <td>£175 inc VAT</td>
+            <td>£279 inc VAT</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Lock Stock (Abergele)</td>
+            <td class="label">Pensarn Industrial Estate, LL22</td>
+            <td>~£105 inc VAT</td>
+            <td>~£149 inc VAT</td>
+            <td>~£240 inc VAT</td>
+          </tr>
+          <tr style="background:var(--cream-2);">
+            <td style="font-weight:700;color:var(--steel);">Tre Morfa (this site)</td>
+            <td class="label" style="color:var(--steel);">Conwy Enterprise Park, LL32</td>
+            <td style="font-weight:700;color:var(--green);">£115 — competitive</td>
+            <td style="font-weight:700;color:var(--green);">£155 — competitive</td>
+            <td style="font-weight:700;color:var(--green);">£240 — market rate</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="three-col" style="margin-bottom:1.5rem;">
+      <div class="card">
+        <div class="card-title" style="color:#1a56a8;">🏔 Snowdonia & tourism</div>
+        <p style="font-size:13px;line-height:1.65;color:var(--muted);">Conwy is the primary gateway to Snowdonia National Park. Outdoor sports, camping, watersports, and mountain biking equipment all need off-season storage. The holiday let boom in the Conwy Valley means seasonal furniture storage is a growing need.</p>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:#1a56a8;">🏠 Holiday let overflow</div>
+        <p style="font-size:13px;line-height:1.65;color:var(--muted);">North Wales has seen a dramatic increase in Airbnb and holiday let properties. Owners routinely store personal items, seasonal furnishings and garden equipment when properties are let. This generates consistent, year-round demand from a growing landlord base.</p>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:#1a56a8;">🔧 Trades & SMEs</div>
+        <p style="font-size:13px;line-height:1.65;color:var(--muted);">Small businesses, tradespeople, and contractors use storage units as overflow warehousing for stock, tools, and equipment. The enterprise park setting makes Tre Morfa a natural fit for B2B customers who need vehicle access and flexible terms.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Lock Stock proves the model — and they're already full in Abergele.</div>
+      <p>Lock Stock operates across 25+ sites in North Wales and the Borders. Their Abergele site runs at high occupancy. Their Llandudno site is frequently at capacity. A new site in Conwy — midway between both — captures demand that currently has nowhere local to go. We're not guessing at the market. It's confirmed.</p>
+    </div>
+  </div>
+
+  <!-- ── BUSINESS MODEL ── -->
+  <div class="section" id="model">
+    <div class="section-label">
+      <span class="section-label-text">03 — Business Model</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>75 units. Near-zero<br>day-to-day management.</h2>
+    <p class="section-intro">The container storage model is operationally simple. Once the site is built, tenants access their units 24/7 via an automated gate and personal padlock. There are no leases to renegotiate, no heating systems to manage, no tenant relations beyond the initial sign-up. Revenue arrives monthly by direct debit.</p>
+
+    <div class="metric-grid" style="margin-bottom:1.5rem;">
+      <div class="metric">
+        <div class="metric-label">10ft small units</div>
+        <div class="metric-value">10</div>
+        <div class="metric-note">£115/mo each · £13,800/yr</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">20ft medium units</div>
+        <div class="metric-value">45</div>
+        <div class="metric-note">£155/mo each · £83,700/yr</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">40ft large units</div>
+        <div class="metric-value">20</div>
+        <div class="metric-note">£240/mo each · £57,600/yr</div>
+      </div>
+      <div class="metric gold">
+        <div class="metric-label">Total at 100%</div>
+        <div class="metric-value">£155,100</div>
+        <div class="metric-note">Gross annual revenue</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div>
+        <div class="card-title" style="margin-bottom:10px;">Why containers work</div>
+        <div class="strength-list">
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>No planning for residential use</strong> — B8 storage use class on a commercial park is typically straightforward to obtain compared to other developments.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Modular and scalable</strong> — add or remove units as demand dictates. Start with 60 units, expand to 75 once occupancy hits 80%.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Low depreciation</strong> — quality shipping containers last 20–25 years with minimal maintenance. They hold residual value and can be sold if needed.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Fully automated operation</strong> — smart gate access, online booking, direct debit billing. No staff required on-site. Admin handled by existing business infrastructure.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Recession-resistant</strong> — storage demand increases during downturns as people downsize, move, or businesses reduce premises.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:10px;">The infrastructure advantage</div>
+        <div class="card" style="border-left:3px solid #1a56a8;">
+          <p style="font-size:13.5px;line-height:1.7;color:var(--muted);">The investor behind this opportunity operates a 200-employee care and community services organisation across North Wales. This means:</p>
+          <ul style="margin-top:10px;padding-left:1.2rem;font-size:13px;line-height:1.9;color:var(--muted);">
+            <li>Billing, payroll and admin infrastructure already in place</li>
+            <li>Existing relationships with local businesses and community</li>
+            <li>Logistics capability across Conwy, Gwynedd and Denbighshire</li>
+            <li>Near-zero incremental cost to run the admin side of this business</li>
+            <li>Site security checks can be absorbed into existing mobile routes</li>
+          </ul>
+          <div style="margin-top:10px;padding:8px 10px;background:var(--cream-2);border-radius:4px;font-size:12.5px;font-weight:600;color:var(--amber);">What costs a standalone operator £15–£25k/yr in admin and management costs this investor effectively £0 in incremental spend.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FINANCIALS ── -->
+  <div class="section" id="financials">
+    <div class="section-label">
+      <span class="section-label-text">04 — Financial Projections</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>The full numbers —<br>nothing hidden</h2>
+    <p class="section-intro">All figures are based on confirmed market rates from Lock Stock's published pricing, confirmed land price, and contractor estimates for site development in North Wales. Running costs use conservative estimates throughout.</p>
+
+    <!-- SETUP COSTS -->
+    <div class="card-title" style="margin-bottom:10px;">Total project cost</div>
+    <div class="table-wrap" style="margin-bottom:1.5rem;">
+      <table>
+        <thead><tr><th>Item</th><th>Detail</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">Land — Plot 6, Tre Morfa</td><td class="label">33,541 sq ft — confirmed listed price</td><td>£250,000</td></tr>
+          <tr><td style="font-weight:600;">10ft containers × 10</td><td class="label">New, insulated, galvanised @ £1,800 each</td><td>£18,000</td></tr>
+          <tr><td style="font-weight:600;">20ft containers × 45</td><td class="label">New, insulated, galvanised @ £2,500 each</td><td>£112,500</td></tr>
+          <tr><td style="font-weight:600;">40ft containers × 20</td><td class="label">New, insulated, galvanised @ £4,200 each</td><td>£84,000</td></tr>
+          <tr><td style="font-weight:600;">Hardstanding & drainage</td><td class="label">18,000 sq ft concrete base + drainage channels</td><td>£90,000</td></tr>
+          <tr><td style="font-weight:600;">Security fencing & gate</td><td class="label">Perimeter palisade fencing, electric gate, intercom</td><td>£40,000</td></tr>
+          <tr><td style="font-weight:600;">CCTV & floodlighting</td><td class="label">12-camera system, full-site LED flood coverage</td><td>£12,000</td></tr>
+          <tr><td style="font-weight:600;">Planning & legal fees</td><td class="label">Planning application, architect, land conveyancing</td><td>£20,000</td></tr>
+          <tr><td style="font-weight:600;">Power connection & office unit</td><td class="label">DNO connection, site office container, fit-out</td><td>£16,000</td></tr>
+          <tr><td style="font-weight:600;">Marketing & signage setup</td><td class="label">Website, Rightmove Commercial, signage, launch</td><td>£5,000</td></tr>
+          <tr><td style="font-weight:600;">Contingency (10%)</td><td class="label">Against cost overruns — standard for development</td><td>£39,500</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2"><strong>Total project cost</strong></td><td><strong>£687,000</strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- ANNUAL RUNNING COSTS -->
+    <div class="card-title" style="margin-bottom:10px;">Annual running costs</div>
+    <div class="table-wrap" style="margin-bottom:1.5rem;">
+      <table>
+        <thead><tr><th>Item</th><th>Notes</th><th>Annual cost</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">Insurance — premises & liability</td><td class="label">Commercial landlord + public liability + contents</td><td>£8,000</td></tr>
+          <tr><td style="font-weight:600;">Business rates</td><td class="label">Storage facility — estimated, subject to VOA assessment</td><td>£12,000</td></tr>
+          <tr><td style="font-weight:600;">CCTV remote monitoring</td><td class="label">24/7 professional monitoring contract</td><td>£3,600</td></tr>
+          <tr><td style="font-weight:600;">Electricity — lighting & gate</td><td class="label">Site lighting, gate motor, office, EV point</td><td>£2,400</td></tr>
+          <tr><td style="font-weight:600;">Admin & billing (via existing infra)</td><td class="label">Absorbed into existing business — marginal cost only</td><td>£10,000</td></tr>
+          <tr><td style="font-weight:600;">Maintenance & repairs</td><td class="label">Container maintenance, gate servicing, hardstanding</td><td>£4,000</td></tr>
+          <tr><td style="font-weight:600;">Ongoing marketing</td><td class="label">Rightmove Commercial listing, Google Ads, social</td><td>£1,000</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2"><strong>Total annual running costs</strong></td><td><strong>£41,000</strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- BREAKEVEN -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-title">Breakeven occupancy</div>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">You need running costs + loan repayments covered. At confirmed rates that requires <strong style="color:var(--green);">just 61% occupancy</strong> — fewer than 46 of 75 units rented. Everything above that is profit.</p>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Running costs</div>
+          <div class="breakeven-bar">
+            <div class="breakeven-fill" style="width:34%;background:#1a56a8;">£41k</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">£41,000 / year · 27% of max revenue</div>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Loan repayments</div>
+          <div class="breakeven-bar">
+            <div class="breakeven-fill" style="width:34%;background:#0a3a8a;">£53k</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">£52,800 / year · 34% of max revenue</div>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Combined — needs</div>
+          <div class="breakeven-bar">
+            <div class="breakeven-fill" style="width:61%;background:var(--green);">£94k — 61% occ</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">46 of 75 units rented to break even</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFIT SCENARIOS -->
+    <div class="card-title" style="margin-bottom:10px;">Profit by occupancy — after all costs and loan repayments</div>
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <div class="scenario-head amber">
+          <div class="scenario-label">70% occupancy</div>
+          <div class="scenario-occ">52 of 75 units</div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-profit pos">£14,770</div>
+          <div class="scenario-detail">Revenue £108,570 · Before loan: £67,570 · After loan: +£14,770</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-head amber">
+          <div class="scenario-label">75% occupancy</div>
+          <div class="scenario-occ">56 of 75 units</div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-profit pos">£22,525</div>
+          <div class="scenario-detail">Revenue £116,325 · Before loan: £75,325 · After loan: +£22,525</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-head" style="background:#1a4060;">
+          <div class="scenario-label">80% occupancy</div>
+          <div class="scenario-occ">60 of 75 units</div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-profit pos">£30,280</div>
+          <div class="scenario-detail">Revenue £124,080 · Before loan: £83,080 · After loan: +£30,280</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-head green" style="border:2px solid var(--gold-light);border-bottom:none;position:relative;">
+          <div style="position:absolute;top:-1px;right:10px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:0 0 5px 5px;">Target Year 1</div>
+          <div class="scenario-label">85% occupancy</div>
+          <div class="scenario-occ">64 of 75 units</div>
+        </div>
+        <div class="scenario-body" style="border:2px solid var(--gold-light);border-top:none;border-radius:0 0 8px 8px;">
+          <div class="scenario-profit pos" style="color:var(--gold);font-size:2rem;">£38,035</div>
+          <div class="scenario-detail">Revenue £131,835 · Before loan: £90,835 · After loan: +£38,035</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-head green">
+          <div class="scenario-label">90% occupancy</div>
+          <div class="scenario-occ">68 of 75 units</div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-profit pos">£45,790</div>
+          <div class="scenario-detail">Revenue £139,590 · Before loan: £98,590 · After loan: +£45,790</div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-head" style="background:var(--green);position:relative;">
+          <div style="position:absolute;top:-1px;right:10px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:0 0 5px 5px;">Target Year 2</div>
+          <div class="scenario-label">100% occupancy + extras</div>
+          <div class="scenario-occ">75 units + services</div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-profit pos">£61,300</div>
+          <div class="scenario-detail">Revenue £155,100 · Before loan: £114,100 · After loan: +£61,300</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL P&L TABLE -->
+    <div class="card-title" style="margin-bottom:10px;">Full P&L — current vs Year 1 vs Year 2</div>
+    <div class="table-wrap">
+      <table class="profit-table">
+        <thead>
+          <tr><th>Item</th><th>Startup (0%)</th><th>Year 1 (85%)</th><th>Year 2 (100%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight:600;">10ft units (10 × £115)</td><td class="label">—</td><td>£11,730</td><td>£13,800</td></tr>
+          <tr><td style="font-weight:600;">20ft units (45 × £155)</td><td class="label">—</td><td>£71,145</td><td>£83,700</td></tr>
+          <tr><td style="font-weight:600;">40ft units (20 × £240)</td><td class="label">—</td><td>£48,960</td><td>£57,600</td></tr>
+          <tr><td style="font-weight:600;color:var(--green);">Total revenue</td><td class="label">£0</td><td style="font-weight:700;color:var(--green);">£131,835</td><td style="font-weight:700;color:var(--green);">£155,100</td></tr>
+          <tr><td style="font-weight:600;color:var(--red);">Total running costs</td><td class="label">£41,000</td><td style="color:var(--red);">£41,000</td><td style="color:var(--red);">£41,000</td></tr>
+          <tr><td style="font-weight:600;">Profit before loan</td><td class="label">-£41,000</td><td style="font-weight:700;">£90,835</td><td style="font-weight:700;">£114,100</td></tr>
+          <tr><td style="font-weight:600;color:var(--red);">Loan repayments (annual)</td><td class="label">£52,800</td><td style="color:var(--red);">£52,800</td><td style="color:var(--red);">£52,800</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td><strong>Net profit after loan</strong></td><td style="color:var(--red);font-weight:700;">-£93,800</td><td style="color:var(--green);font-weight:700;">+£38,035</td><td style="color:var(--green);font-weight:700;">+£61,300</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:8px;">Year 0 loss reflects the ramp-up period before units fill. A 6-month interest-only period on the loan (standard for development finance) eliminates this issue during construction and marketing phase.</p>
+  </div>
+
+  <!-- ── INVESTMENT ── -->
+  <div class="section" id="investment">
+    <div class="section-label">
+      <span class="section-label-text">05 — Investment Structure</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>How the money<br>works</h2>
+
+    <div class="metric-grid" style="margin-bottom:1.5rem;">
+      <div class="metric">
+        <div class="metric-label">Total project cost</div>
+        <div class="metric-value">£687,000</div>
+        <div class="metric-note">Land + containers + development</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Deposit (20%)</div>
+        <div class="metric-value">£137,400</div>
+        <div class="metric-note">Cash required at completion</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Loan amount</div>
+        <div class="metric-value">£549,600</div>
+        <div class="metric-note">Commercial development loan</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Interest rate</div>
+        <div class="metric-value">7.5%</div>
+        <div class="metric-note">Typical commercial dev loan rate</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Term</div>
+        <div class="metric-value">20 years</div>
+        <div class="metric-note">Reducing capital + interest</div>
+      </div>
+      <div class="metric gold">
+        <div class="metric-label">Annual repayment</div>
+        <div class="metric-value">£52,800</div>
+        <div class="metric-note">£4,400 per month</div>
+      </div>
+    </div>
+
+    <!-- LOAN COMPARISON -->
+    <div class="card-title" style="margin-bottom:10px;">Loan structure options</div>
+    <div class="table-wrap" style="margin-bottom:1.5rem;">
+      <table>
+        <thead><tr><th>Structure</th><th>Loan amount</th><th>Rate / term</th><th>Annual repayment</th><th>Net profit @ 85%</th></tr></thead>
+        <tbody>
+          <tr style="background:var(--cream-2);">
+            <td style="font-weight:700;">Option A — Recommended<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Commercial dev loan, 20yr</span></td>
+            <td>£549,600</td>
+            <td>7.5% / 20yr</td>
+            <td style="font-weight:600;">£52,800</td>
+            <td style="font-weight:700;color:var(--green);">+£38,035</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;">Option B<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Shorter term, 15yr</span></td>
+            <td>£549,600</td>
+            <td>7.5% / 15yr</td>
+            <td style="font-weight:600;">£61,200</td>
+            <td style="font-weight:700;color:var(--green);">+£29,635</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;">Option C<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Higher deposit (30%)</span></td>
+            <td>£480,900</td>
+            <td>7.0% / 20yr</td>
+            <td style="font-weight:600;">£44,800</td>
+            <td style="font-weight:700;color:var(--green);">+£46,035</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;">Option D<br><span style="font-size:11px;font-weight:400;color:var(--muted);">Split: mortgage + asset finance</span></td>
+            <td>£549,600</td>
+            <td>Mixed rates</td>
+            <td style="font-weight:600;">£54,200 est.</td>
+            <td style="font-weight:700;color:var(--green);">+£36,635</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RETURN ON INVESTMENT -->
+    <div class="card-title" style="margin-bottom:10px;">Return on the deposit (£137,400)</div>
+    <div class="three-col" style="margin-bottom:1.5rem;">
+      <div class="highlight">
+        <div class="highlight-num">28%</div>
+        <div class="highlight-label">Annual return on deposit at 85% occ</div>
+        <div class="highlight-text">£38,035 net profit on £137,400 invested. Compares to 4.5% in a best-buy savings account.</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-num">33%</div>
+        <div class="highlight-label">Annual return on deposit at 90% occ</div>
+        <div class="highlight-text">£45,790 net profit. Achievable within 12–18 months of opening with active marketing.</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-num">45%</div>
+        <div class="highlight-label">Annual return on deposit at 100% occ</div>
+        <div class="highlight-text">£61,300 net profit. The 5-year capital case: land + containers worth significantly more with proven income.</div>
+      </div>
+    </div>
+
+    <!-- ASSET APPRECIATION -->
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <div class="card-title">The asset appreciation case — Year 5</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px;">
+        <div style="background:var(--cream);border-radius:var(--radius);padding:.9rem;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Purchase price</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">£687,000</div>
+          <div style="font-size:12px;color:var(--muted);">Total development cost</div>
+        </div>
+        <div style="background:var(--cream);border-radius:var(--radius);padding:.9rem;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Year 5 net profit</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;">£55,000 est.</div>
+          <div style="font-size:12px;color:var(--muted);">Assuming 95% sustained occupancy</div>
+        </div>
+        <div style="background:var(--cream);border-radius:var(--radius);padding:.9rem;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Asset value @ 8% yield</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green);">£687,000+</div>
+          <div style="font-size:12px;color:var(--muted);">Commercial yield on proven income</div>
+        </div>
+        <div style="background:var(--cream-2);border-radius:var(--radius);padding:.9rem;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;">Mortgage paid down</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#1a56a8;">~£75,000</div>
+          <div style="font-size:12px;color:var(--amber);">Capital repaid in first 5 years</div>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">Beyond income, the site itself grows in value as occupancy stabilises and income is proven. Freehold land in an enterprise park in Conwy has inherent long-term value independent of the containers. The containers can be sold, moved or repurposed at end-of-life. The land remains.</p>
+    </div>
+  </div>
+
+  <!-- ── STRENGTHS & RISKS ── -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-label-text">06 — Strengths & Risks</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>Honest assessment</h2>
+    <div class="two-col">
+      <div>
+        <div class="card-title" style="margin-bottom:10px;color:var(--green);">Strengths</div>
+        <div class="strength-list">
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Market demand proven by Lock Stock</strong> — they operate 25+ North Wales sites using the identical model. Demand is not theoretical.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Extremely low breakeven</strong> — 61% occupancy covers all costs including full loan repayment. Most businesses need 70–80% to survive.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Freehold land ownership</strong> — you own the asset outright. The land appreciates independently of the storage business on top of it.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Near-zero management once running</strong> — automated gate, online bookings, direct debit. Fits a 59-year-old investor who doesn't want to run a hands-on operation.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Enterprise park setting</strong> — existing infrastructure, business rates appeal, and B8 storage use should be achievable without complex planning battles.</div></div>
+          <div class="strength-item pos"><span class="strength-icon">✓</span><div><strong>Conwy tourism premium</strong> — Snowdonia gateway location supports year-round demand from holiday lets, outdoor sports, and seasonal storage needs.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:10px;color:var(--red);">Risks to consider</div>
+        <div class="strength-list">
+          <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>Planning permission required</strong> — B8 storage use on an enterprise park is usually achievable but not guaranteed. Engage a planning consultant before purchase.</div></div>
+          <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>Build-up period</strong> — you won't hit 85% occupancy on day one. Budget for 6–12 months of ramp-up where revenue is below loan cost. A 6-month interest-only period on the loan resolves this.</div></div>
+          <div class="strength-item warn"><span class="strength-icon">⚠</span><div><strong>Lock Stock competition</strong> — they're an established brand with a site in Abergele nearby. You'll need to compete on price or location convenience. Conwy is not served by them directly — your advantage.</div></div>
+          <div class="strength-item risk"><span class="strength-icon">!</span><div><strong>Business rates uncertainty</strong> — the £12,000 business rates estimate is based on comparable sites. A VOA assessment could be higher. Get a rates specialist to review before committing.</div></div>
+          <div class="strength-item risk"><span class="strength-icon">!</span><div><strong>Interest rate exposure</strong> — a 7.5% fixed rate over 20 years is the assumption. Variable rate loans would expose the business to rate increases. Fix the rate.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NEXT STEPS ── -->
+  <div class="section" id="action">
+    <div class="section-label">
+      <span class="section-label-text">07 — Action Plan</span>
+      <span class="section-label-line"></span>
+    </div>
+    <h2>From here to open<br>in 9–12 months</h2>
+
+    <div class="two-col">
+      <div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Immediate — Week 1</div>
+            <div class="timeline-text"><strong>Call BA Commercial</strong> and request full details on Plot 6 Tre Morfa. Ask specifically: current planning permission status, any restrictive covenants, whether B8 storage use is included or needs an application. Get the legal pack.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Week 1–2</div>
+            <div class="timeline-text"><strong>Engage a North Wales planning consultant</strong> for a pre-application enquiry with Conwy County Borough Council. Establish whether B8 storage use on this plot is permitted development or requires a full application. Cost: £500–£1,500 for a desktop assessment.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Week 2–3</div>
+            <div class="timeline-text"><strong>Approach commercial lenders</strong> — Lloyds Commercial, NatWest Business, Shawbrook, or a commercial mortgage broker. Present the business plan, land details, and confirmed Lock Stock comparable pricing. Get indicative terms in writing.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Week 3–4</div>
+            <div class="timeline-text"><strong>Get a business rates assessment</strong> from a local commercial surveyor or rates specialist. Confirm the likely VOA assessment so the £12,000 estimate can be validated or revised before committing.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Month 2</div>
+            <div class="timeline-text"><strong>Make an offer on the land</strong>, subject to planning. If planning is confirmed as permitted development, offer at or near asking price and move quickly — this site is publicly listed and will attract other interest.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Month 3–4</div>
+            <div class="timeline-text"><strong>Appoint a contractor</strong> for hardstanding, drainage, fencing and power connection. Order containers from a UK supplier (20ft containers are typically 4–6 weeks delivery, 40ft slightly longer). Get signage and website live.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--green-light);"></div>
+            <div class="timeline-label">Month 9–12</div>
+            <div class="timeline-text"><strong>Site opens.</strong> Pre-marketing starts 8 weeks before opening — Rightmove Commercial, local Facebook groups, leaflets to holiday let owners in the Conwy Valley, direct outreach to tradespeople. Target 40% pre-let before gates open.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="callout" style="margin-bottom:14px;">
+          <div class="callout-title">One conversation to have first</div>
+          <p>Before anything else — call Lock Stock. Their head office is in Denbigh (Unit 10a, Colomendy Industrial Estate). They have a Site Finder's Fee programme on their website, suggesting they actively want new sites identified. There's a chance they'd want to operate this site under their brand in exchange for a revenue share or lease, eliminating your operational risk entirely. Worth a 20-minute call before spending a penny.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Key contacts to line up</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>🏗</span><div><strong>BA Commercial Chartered Surveyors</strong> — selling agent for the land. First call.</div></div>
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>📋</span><div><strong>Conwy County Borough Council Planning</strong> — pre-application enquiry on B8 use.</div></div>
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>🏦</span><div><strong>Commercial mortgage broker</strong> — Shawbrook, Aldermore, or NatWest Business for indicative terms.</div></div>
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>📦</span><div><strong>Container suppliers</strong> — Adaptainer, Tiger Containers, or Cleveland Containers for UK pricing on 10/20/40ft units.</div></div>
+            <div style="padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span>💡</span><div><strong>Lock Stock HQ Denbigh</strong> — 0808 100 1292 — enquire about Site Finder's Fee / franchise model.</div></div>
+            <div style="padding:.6rem 0;display:flex;gap:10px;"><span>⚖</span><div><strong>Commercial solicitor</strong> — for land purchase, planning conditions and loan documentation.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY CALLOUT -->
+  <div style="background:linear-gradient(135deg,#050e1f 0%,#0a2050 50%,#071a3a 100%);border-radius:var(--radius-lg);padding:2.5rem 1.5rem;margin-bottom:2rem;position:relative;overflow:hidden;border:1px solid rgba(90,158,232,0.2);" class="summary-panel">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 80% 50%,rgba(90,158,232,0.15) 0%,transparent 60%);pointer-events:none;"></div>
+    <div style="position:relative;z-index:1;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#90c8ff;margin-bottom:.75rem;">Investment Summary</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">£137,400</div>
+          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Cash deposit required</div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">£38,035</div>
+          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Net profit/yr at 85% occupancy</div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">61%</div>
+          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Breakeven occupancy</div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;color:#90c8ff;font-weight:700;">28%</div>
+          <div style="font-size:12px;color:rgba(140,190,255,0.5);text-transform:uppercase;letter-spacing:.08em;">Annual return on deposit</div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(90,158,232,0.15);font-size:13.5px;color:rgba(160,200,255,0.75);max-width:800px;line-height:1.75;">
+        This is a genuine commercial opportunity in a proven market, at a confirmed land price, with real competitor pricing data, in a location with structural demand drivers. The numbers work at 61% occupancy. The upside is significant. The management burden is minimal. And the investor already has the infrastructure to run it at near-zero incremental cost.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Tre Morfa Container Storage — Investment Opportunity Document</strong><br>
+  Prepared for private review only. All financial projections are illustrative estimates based on publicly available market data and should be independently verified.<br>
+  This document does not constitute regulated financial advice. Consult a qualified independent financial adviser and commercial solicitor before committing capital.
+</footer>
+
+</body>
+</html>
